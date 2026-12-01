@@ -36,27 +36,9 @@
   height: 100%;
   z-index: -2;
   pointer-events: none;
-  filter: brightness(1.1) contrast(1) saturate(1.05)
-    drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
 }
 
-.winter-lens-blur {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  -webkit-mask-image: radial-gradient(
-    circle at center,
-    transparent 40%,
-    black 90%
-  );
-  mask-image: radial-gradient(circle at center, transparent 40%, black 90%);
-}
-
-html.winter-theme:has(.winter-keep-bg) .winter-snow-canvas,
-html.winter-theme:has(.winter-keep-bg) .winter-lens-blur {
+html.winter-theme:has(.winter-keep-bg) .winter-snow-canvas {
   display: none;
 }
 
@@ -180,23 +162,15 @@ html.winter-theme .winter-snow-btn-round::before {
   }
 }
 
-@keyframes winter-holiday-glow {
+@keyframes winter-holiday-glow-layer {
   0%,
   100% {
-    filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.65))
-      drop-shadow(0 0 4.5px rgba(251, 191, 36, 0.42));
-  }
-  25% {
-    filter: drop-shadow(0 0 2px rgba(239, 68, 68, 0.65))
-      drop-shadow(0 0 4.5px rgba(248, 113, 113, 0.42));
+    opacity: 0.45;
+    transform: translate3d(-3px, 0, 0) scale(0.96);
   }
   50% {
-    filter: drop-shadow(0 0 2px rgba(16, 185, 129, 0.65))
-      drop-shadow(0 0 4.5px rgba(52, 211, 153, 0.42));
-  }
-  75% {
-    filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0.65))
-      drop-shadow(0 0 4.5px rgba(125, 211, 252, 0.42));
+    opacity: 0.9;
+    transform: translate3d(3px, 0, 0) scale(1.04);
   }
 }
 
@@ -209,6 +183,33 @@ html.winter-theme .winter-snow-btn-round::before {
     opacity: 1;
     transform: translateY(0) scale(1) rotate(-14deg);
   }
+}
+
+html.winter-theme .winter-logo-wrapper {
+  isolation: isolate;
+}
+
+html.winter-theme .winter-logo-wrapper::after {
+  content: "";
+  position: absolute;
+  left: 33%;
+  right: -4px;
+  top: 2px;
+  bottom: 5px;
+  z-index: -1;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.7),
+    rgba(239, 68, 68, 0.65),
+    rgba(16, 185, 129, 0.65),
+    rgba(56, 189, 248, 0.7)
+  );
+  filter: blur(7px);
+  opacity: 0;
+  will-change: opacity, transform;
+  animation: winter-holiday-glow-layer 4.2s ease-in-out 1.05s infinite;
 }
 
 html.winter-theme .winter-logo-svg {
@@ -234,13 +235,6 @@ html.winter-theme .winter-logo-svg g[mask] > path {
     var(--pop-delay) forwards;
 }
 
-html.winter-theme .winter-logo-svg g[mask] > path:nth-child(n + 3) {
-  animation:
-    winter-logo-pop 0.52s cubic-bezier(0.74, 1.72, 0.57, 1.01) var(--pop-delay)
-      forwards,
-    winter-holiday-glow 4.8s ease-in-out var(--glow-delay) infinite;
-}
-
 html.winter-theme .winter-logo-svg g[mask] > path:nth-child(1) {
   --pop-delay: 0.064s;
 }
@@ -249,27 +243,21 @@ html.winter-theme .winter-logo-svg g[mask] > path:nth-child(2) {
 }
 html.winter-theme .winter-logo-svg g[mask] > path:nth-child(3) {
   --pop-delay: 0.192s;
-  --glow-delay: 1.05s;
 }
 html.winter-theme .winter-logo-svg g[mask] > path:nth-child(4) {
   --pop-delay: 0.256s;
-  --glow-delay: 1.45s;
 }
 html.winter-theme .winter-logo-svg g[mask] > path:nth-child(5) {
   --pop-delay: 0.32s;
-  --glow-delay: 1.85s;
 }
 html.winter-theme .winter-logo-svg g[mask] > path:nth-child(6) {
   --pop-delay: 0.384s;
-  --glow-delay: 2.25s;
 }
 html.winter-theme .winter-logo-svg g[mask] > path:nth-child(7) {
   --pop-delay: 0.448s;
-  --glow-delay: 2.65s;
 }
 html.winter-theme .winter-logo-svg g[mask] > path:nth-child(8) {
   --pop-delay: 0.512s;
-  --glow-delay: 3.05s;
 }
 
 html.winter-theme .winter-santa-hat {
@@ -297,8 +285,9 @@ html.winter-theme .winter-santa-hat {
     transform: none;
   }
 
-  html.winter-theme .winter-logo-svg g[mask] > path:nth-child(n + 3) {
-    filter: drop-shadow(0 0 1.5px rgba(245, 158, 11, 0.35));
+  html.winter-theme .winter-logo-wrapper::after {
+    animation: none;
+    opacity: 0.6;
   }
 
   html.winter-theme .winter-santa-hat {
