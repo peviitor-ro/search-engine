@@ -9,7 +9,6 @@ import Page404 from "./pages/Page404";
 import ScrollToTop from "./components/ScrollToTop";
 // context
 import { TagsProvider } from "./context/TagsContext";
-import { SeasonalThemeProvider } from "./context/SeasonalThemeProvider";
 
 // Layout component rendered inside the router
 const RootLayout = () => {
@@ -66,11 +65,7 @@ const router = createHashRouter(
 );
 
 function App() {
-  return (
-    <SeasonalThemeProvider>
-      <RouterProvider router={router} />
-    </SeasonalThemeProvider>
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;
