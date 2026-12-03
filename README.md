@@ -20,6 +20,11 @@ In the project directory, you can run:
 Runs the app in the development mode.\
 Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
+To test the app on a phone, connect the phone and computer to the same Wi-Fi
+network, find the computer's local IPv4 address with `ipconfig`, and open
+`http://<computer-ip>:3000` on the phone. The Vite server listens on the local
+network for this purpose.
+
 The page will reload when you make changes.\
 You may also see any lint errors in the console.
 
