@@ -92,9 +92,9 @@ const FiltreCompanies = () => {
 
       <div className="flex w-[260px] h-[220px] flex-col overflow-y-auto overflow-x-hidden scrollbar-class px-2 pb-2">
         {status === "results" ? (
-          filteredCompanies.map((name, index) => (
+          [...new Set(filteredCompanies)].map((name) => (
             <InputField
-              key={index}
+              key={name}
               type="checkbox"
               id={name}
               name="company"
