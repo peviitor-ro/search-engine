@@ -5,6 +5,9 @@ const NUM_STATIC_STARS = 200;
 const NUM_TWINKLE_STARS = 50;
 const MILKY_WAY_STAR_COUNT = 600;
 const HOVER_RADIUS = 150;
+const HOVER_RADIUS_SQ = HOVER_RADIUS * HOVER_RADIUS;
+const SWIRL_RADIUS = 200;
+const SWIRL_RADIUS_SQ = SWIRL_RADIUS * SWIRL_RADIUS;
 const MAX_FADE_OPACITY = 0.2;
 const PARALLAX_PADDING = 24;
 
@@ -105,10 +108,11 @@ const SeasonalBackground = () => {
       if (mouse.x === null) return 1;
       const dx = x - mouse.x;
       const dy = y - mouse.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < HOVER_RADIUS) {
+      const distSq = dx * dx + dy * dy;
+      if (distSq < HOVER_RADIUS_SQ) {
         return (
-          MAX_FADE_OPACITY + (dist / HOVER_RADIUS) * (1 - MAX_FADE_OPACITY)
+          MAX_FADE_OPACITY +
+          (Math.sqrt(distSq) / HOVER_RADIUS) * (1 - MAX_FADE_OPACITY)
         );
       }
       return 1;
@@ -138,10 +142,11 @@ const SeasonalBackground = () => {
         if (mouse.x !== null && mouse.y !== null) {
           const dx = mouse.x - this.x;
           const dy = mouse.y - this.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const distSq = dx * dx + dy * dy;
 
-          if (dist < 200) {
-            const force = (1 - dist / 200) * 0.15;
+          if (distSq < SWIRL_RADIUS_SQ) {
+            const dist = Math.sqrt(distSq);
+            const force = (1 - dist / SWIRL_RADIUS) * 0.15;
             const angle = Math.atan2(dy, dx) + Math.PI / 2;
             this.x += Math.cos(angle) * force * 15 * dt;
             this.y += Math.sin(angle) * force * 15 * dt;
@@ -257,9 +262,15 @@ const SeasonalBackground = () => {
       }
     };
 
+    const getViewportSize = () => ({
+      w: window.innerWidth,
+      h: Math.max(window.innerHeight, canvas.clientHeight || window.innerHeight)
+    });
+
     const resize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      const { w, h } = getViewportSize();
+      width = canvas.width = w;
+      height = canvas.height = h;
 
       renderStaticSkyLayer();
       twinkleStars = Array.from(
@@ -267,12 +278,12 @@ const SeasonalBackground = () => {
         createTwinkleStar
       );
 
-      const snowMultiplier = width < 768 ? 0.35 : width >= 1024 ? 1.5 : 1;
+      const snowMultiplier = width < 1024 ? 0.5 : 1;
       snowflakes = [];
       [
-        [600, 1],
-        [100, 2],
-        [25, 3]
+        [656, 1],
+        [116, 2],
+        [28, 3]
       ].forEach(([count, layer]) => {
         const scaledCount = Math.round(count * snowMultiplier);
         for (let i = 0; i < scaledCount; i++) {
@@ -368,6 +379,11 @@ const SeasonalBackground = () => {
         return;
       }
 
+      if (window.getComputedStyle(canvas).display === "none") {
+        lastTimestamp = timestamp;
+        return;
+      }
+
       lastTimestamp = timestamp;
       const dt = Math.min(elapsed / (1000 / 60), 3);
       renderFrame(true, dt);
@@ -406,29 +422,35 @@ const SeasonalBackground = () => {
       mouse.y = null;
     };
 
+    let resizeTimer = null;
     const handleResize = () => {
-      resize();
-      updateFrameBudget();
-      if (reducedMotion) {
+      if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeTimer = null;
+        const { w, h } = getViewportSize();
+        // Ignore mobile address-bar height jitter so the canvas isn't cleared mid-scroll
+        if (w === width && h <= height) return;
+        resize();
+        updateFrameBudget();
         renderFrame(false, 0);
-      }
+      }, 150);
     };
 
     window.addEventListener("resize", handleResize);
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("mouseleave", handleMouseLeave);
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
     resize();
     updateFrameBudget();
-    if (reducedMotion) {
-      renderFrame(false, 0);
-    } else {
+    renderFrame(false, 0);
+    if (!reducedMotion) {
       startLoop();
     }
 
     return () => {
       stopLoop();
+      if (resizeTimer !== null) window.clearTimeout(resizeTimer);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseleave", handleMouseLeave);

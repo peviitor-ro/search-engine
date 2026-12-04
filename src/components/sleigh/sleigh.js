@@ -1,14 +1,6 @@
 import * as THREE from 'three';
 import { createWoodTextures, createTuftedVelvetTextures, createBackSignTexture } from './textures.js';
 
-/**
- * Sanie de Crăciun realistă:
- * - Lemn lăcuit roșu cu fibră și strat de lac (MeshPhysicalMaterial clearcoat)
- * - Tălpici și ornamente din alamă/aur periat cu reflexii
- * - Banchete din catifea matlasată (față: Moș Crăciun & Elf, spate: sacul cu cadouri)
- * - Felinare detaliate din alamă cu sticlă și flacără caldă
- * - Coroniță de brad detaliată cu fructe de pădure roșii și fundiță
- */
 export function createSleigh(options = {}) {
   const { backSignText = 'JOBURI LA SAC!' } = options;
   const sleigh = new THREE.Group();
@@ -61,7 +53,9 @@ export function createSleigh(options = {}) {
     roughness: 0.78,
   });
 
-  // 1. Tălpici curbate din alamă/oțel lustruit + volute frontale elegante
+  const dummy = new THREE.Object3D();
+
+  // 1. Tălpici curbate din alamă/oțel lustruit + volute frontale
   const runnerCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(0, 0.28, -2.14),
     new THREE.Vector3(0, 0.10, -1.78),
@@ -74,70 +68,79 @@ export function createSleigh(options = {}) {
     new THREE.Vector3(0, 0.65, 2.20),
   ]);
 
-  const runnerGeo = new THREE.TubeGeometry(runnerCurve, 64, 0.05, 16, false);
+  const runnerGeo = new THREE.TubeGeometry(runnerCurve, 40, 0.05, 10, false);
+  const orbGeo = new THREE.SphereGeometry(0.067, 12, 10);
+  const orbInst = new THREE.InstancedMesh(orbGeo, brassGoldMat, 4);
+  let orbIdx = 0;
 
+  const strutRingGeo = new THREE.TorusGeometry(0.048, 0.015, 6, 12);
+  const strutRingInst = new THREE.InstancedMesh(strutRingGeo, brassGoldMat, 8);
+  let ringIdx = 0;
+
+  const strutZs = [-1.42, -0.46, 0.64, 1.54];
   [-0.95, 0.95].forEach((xPos) => {
     const runner = new THREE.Mesh(runnerGeo, brassGoldMat);
     runner.position.x = xPos;
-    runner.castShadow = true;
-    runner.receiveShadow = true;
     sleigh.add(runner);
 
-    // Capete decorative aurii
-    const frontOrb = new THREE.Mesh(new THREE.SphereGeometry(0.068, 18, 18), brassGoldMat);
-    frontOrb.position.set(xPos, 0.65, 2.20);
-    sleigh.add(frontOrb);
+    dummy.position.set(xPos, 0.65, 2.20);
+    dummy.rotation.set(0, 0, 0);
+    dummy.scale.setScalar(1);
+    dummy.updateMatrix();
+    orbInst.setMatrixAt(orbIdx++, dummy.matrix);
 
-    const backOrb = new THREE.Mesh(new THREE.SphereGeometry(0.065, 18, 18), brassGoldMat);
-    backOrb.position.set(xPos, 0.28, -2.14);
-    sleigh.add(backOrb);
+    dummy.position.set(xPos, 0.28, -2.14);
+    dummy.scale.setScalar(0.96);
+    dummy.updateMatrix();
+    orbInst.setMatrixAt(orbIdx++, dummy.matrix);
 
-    // Suporturi sculptate (curbate spre interior)
-    [-1.42, -0.46, 0.64, 1.54].forEach((zPos) => {
+    strutZs.forEach((zPos) => {
       const strutCurve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(xPos, 0.09, zPos),
         new THREE.Vector3(xPos * 0.95, 0.32, zPos),
         new THREE.Vector3(xPos * 0.92, 0.56, zPos),
       ]);
       const strut = new THREE.Mesh(
-        new THREE.TubeGeometry(strutCurve, 12, 0.036, 10, false),
+        new THREE.TubeGeometry(strutCurve, 8, 0.036, 6, false),
         brassGoldMat
       );
-      strut.castShadow = true;
       sleigh.add(strut);
 
-      // Inel decorativ la mijlocul suportului
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.015, 8, 16), brassGoldMat);
-      ring.rotation.x = Math.PI / 2;
-      ring.position.set(xPos * 0.95, 0.32, zPos);
-      sleigh.add(ring);
+      dummy.position.set(xPos * 0.95, 0.32, zPos);
+      dummy.rotation.set(Math.PI / 2, 0, 0);
+      dummy.scale.setScalar(1);
+      dummy.updateMatrix();
+      strutRingInst.setMatrixAt(ringIdx++, dummy.matrix);
     });
   });
+  orbInst.instanceMatrix.needsUpdate = true;
+  strutRingInst.instanceMatrix.needsUpdate = true;
+  sleigh.add(orbInst);
+  sleigh.add(strutRingInst);
 
-  // Bare transversale de rigidizare
-  [-1.42, -0.46, 0.64, 1.54].forEach((zPos) => {
-    const crossBar = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.028, 0.028, 1.84, 12),
-      darkMetalMat
-    );
-    crossBar.rotation.z = Math.PI / 2;
-    crossBar.position.set(0, 0.33, zPos);
-    sleigh.add(crossBar);
+  // Bare transversale de rigidizare (instanțiate)
+  const crossBarGeo = new THREE.CylinderGeometry(0.028, 0.028, 1.84, 8);
+  const crossBarInst = new THREE.InstancedMesh(crossBarGeo, darkMetalMat, strutZs.length);
+  strutZs.forEach((zPos, i) => {
+    dummy.position.set(0, 0.33, zPos);
+    dummy.rotation.set(0, 0, Math.PI / 2);
+    dummy.scale.setScalar(1);
+    dummy.updateMatrix();
+    crossBarInst.setMatrixAt(i, dummy.matrix);
   });
+  crossBarInst.instanceMatrix.needsUpdate = true;
+  sleigh.add(crossBarInst);
 
-  // 2. Podeaua din lemn de nuc cu scânduri și covoraș brodat
+  // 2. Podeaua și covorașul
   const floor = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.12, 3.68), darkWoodMat);
   floor.position.set(0, 0.56, 0.02);
-  floor.castShadow = true;
-  floor.receiveShadow = true;
   sleigh.add(floor);
 
   const carpet = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.025, 3.36), velvetCushionMat);
   carpet.position.set(0, 0.63, 0.02);
-  carpet.receiveShadow = true;
   sleigh.add(carpet);
 
-  // 3. Panouri laterale curbate cu profil bogat
+  // 3. Panouri laterale curbate
   const sideShape = new THREE.Shape();
   sideShape.moveTo(-1.84, 0.55);
   sideShape.lineTo(1.84, 0.55);
@@ -153,7 +156,8 @@ export function createSleigh(options = {}) {
     bevelEnabled: true,
     bevelThickness: 0.024,
     bevelSize: 0.022,
-    bevelSegments: 5,
+    bevelSegments: 2,
+    curveSegments: 10,
   });
 
   const rimPoints = [
@@ -166,9 +170,8 @@ export function createSleigh(options = {}) {
     new THREE.Vector3(0, 1.48, -1.88),
   ];
   const rimCurve = new THREE.CatmullRomCurve3(rimPoints);
-  const rimGeo = new THREE.TubeGeometry(rimCurve, 56, 0.04, 14, false);
+  const rimGeo = new THREE.TubeGeometry(rimCurve, 36, 0.04, 8, false);
 
-  // Ornament auriu filigranat pe panourile laterale
   const filigreeCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(0, 0.85, 1.55),
     new THREE.Vector3(0, 0.96, 0.95),
@@ -177,14 +180,13 @@ export function createSleigh(options = {}) {
     new THREE.Vector3(0, 1.18, -1.25),
     new THREE.Vector3(0, 0.92, -1.55),
   ]);
-  const filigreeGeo = new THREE.TubeGeometry(filigreeCurve, 48, 0.022, 10, false);
+  const filigreeGeo = new THREE.TubeGeometry(filigreeCurve, 30, 0.022, 6, false);
+  const lowerTrimGeo = new THREE.BoxGeometry(0.026, 0.045, 3.32);
 
   [-0.95, 0.86].forEach((xPos, idx) => {
     const panel = new THREE.Mesh(sideGeo, redLacquerMat);
     panel.rotation.y = -Math.PI / 2;
     panel.position.set(xPos + 0.09, 0, 0);
-    panel.castShadow = true;
-    panel.receiveShadow = true;
     sleigh.add(panel);
 
     const sideX = idx === 0 ? -0.95 : 0.95;
@@ -192,15 +194,13 @@ export function createSleigh(options = {}) {
 
     const rim = new THREE.Mesh(rimGeo, brassGoldMat);
     rim.position.x = sideX;
-    rim.castShadow = true;
     sleigh.add(rim);
 
     const filigree = new THREE.Mesh(filigreeGeo, brassGoldMat);
     filigree.position.x = sideX + outward;
     sleigh.add(filigree);
 
-    // Bandă inferioară aurie
-    const lowerTrim = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.045, 3.32), brassGoldMat);
+    const lowerTrim = new THREE.Mesh(lowerTrimGeo, brassGoldMat);
     lowerTrim.position.set(sideX + outward, 0.67, 0.0);
     sleigh.add(lowerTrim);
   });
@@ -209,44 +209,62 @@ export function createSleigh(options = {}) {
   const frontBoard = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.86, 0.11), redLacquerMat);
   frontBoard.position.set(0, 1.02, 1.89);
   frontBoard.rotation.x = 0.24;
-  frontBoard.castShadow = true;
-  frontBoard.receiveShadow = true;
   sleigh.add(frontBoard);
 
   const frontBar = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.042, 0.042, 2.0, 16),
+    new THREE.CylinderGeometry(0.042, 0.042, 2.0, 10),
     brassGoldMat
   );
   frontBar.rotation.z = Math.PI / 2;
   frontBar.position.set(0, 1.43, 1.98);
   sleigh.add(frontBar);
 
-  // Coroniță bogată de brad pe bordul frontal
+  // Coroniță de brad pe bordul frontal (InstancedMesh: 2 draw calls în loc de 27)
   const wreathGroup = new THREE.Group();
   wreathGroup.position.set(0, 1.04, 1.99);
   wreathGroup.rotation.x = 0.24;
+
+  const tuftInst = new THREE.InstancedMesh(
+    new THREE.DodecahedronGeometry(0.075, 0),
+    pineNeedleMat,
+    18
+  );
   for (let i = 0; i < 18; i++) {
     const angle = (i / 18) * Math.PI * 2;
-    const tuft = new THREE.Mesh(new THREE.DodecahedronGeometry(0.075, 1), pineNeedleMat);
-    tuft.position.set(Math.cos(angle) * 0.23, Math.sin(angle) * 0.23, 0);
-    tuft.rotation.set(angle, i * 0.5, 0);
-    wreathGroup.add(tuft);
+    dummy.position.set(Math.cos(angle) * 0.23, Math.sin(angle) * 0.23, 0);
+    dummy.rotation.set(angle, i * 0.5, 0);
+    dummy.scale.setScalar(1);
+    dummy.updateMatrix();
+    tuftInst.setMatrixAt(i, dummy.matrix);
   }
-  const berryMat = new THREE.MeshPhysicalMaterial({
+  tuftInst.instanceMatrix.needsUpdate = true;
+  wreathGroup.add(tuftInst);
+
+  const berryMat = new THREE.MeshStandardMaterial({
     color: 0xdc2626,
-    roughness: 0.2,
-    clearcoat: 1,
+    roughness: 0.18,
+    metalness: 0.08,
   });
+  const berryInst = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.026, 8, 8),
+    berryMat,
+    9
+  );
   for (let i = 0; i < 9; i++) {
     const angle = (i / 9) * Math.PI * 2 + 0.2;
-    const berry = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 10), berryMat);
-    berry.position.set(Math.cos(angle) * 0.23, Math.sin(angle) * 0.23, 0.06);
-    wreathGroup.add(berry);
+    dummy.position.set(Math.cos(angle) * 0.23, Math.sin(angle) * 0.23, 0.06);
+    dummy.rotation.set(0, 0, 0);
+    dummy.scale.setScalar(1);
+    dummy.updateMatrix();
+    berryInst.setMatrixAt(i, dummy.matrix);
   }
-  // Fundiță de catifea pe coroniță
+  berryInst.instanceMatrix.needsUpdate = true;
+  wreathGroup.add(berryInst);
+
   const bowMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.55 });
+  const bowLoopGeo = new THREE.TorusGeometry(0.065, 0.022, 8, 12);
   [-0.08, 0.08].forEach((ox) => {
-    const loop = new THREE.Mesh(new THREE.TorusGeometry(0.065, 0.022, 10, 16), bowMat);
+    const loop = new THREE.Mesh(bowLoopGeo, bowMat);
     loop.position.set(ox, 0.24, 0.06);
     loop.rotation.y = ox > 0 ? 0.35 : -0.35;
     wreathGroup.add(loop);
@@ -256,11 +274,8 @@ export function createSleigh(options = {}) {
   const backBoard = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.18, 0.12), redLacquerMat);
   backBoard.position.set(0, 1.13, -1.79);
   backBoard.rotation.x = -0.14;
-  backBoard.castShadow = true;
-  backBoard.receiveShadow = true;
   sleigh.add(backBoard);
 
-  // Plăcuță festivă cu mesaj pe spatele saniei (aliniată exact pe panoul din spate)
   if (backSignText) {
     const signGroup = new THREE.Group();
     signGroup.position.copy(backBoard.position);
@@ -281,32 +296,26 @@ export function createSleigh(options = {}) {
   }
 
   const backTopBar = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.048, 0.048, 2.0, 16),
+    new THREE.CylinderGeometry(0.048, 0.048, 2.0, 10),
     brassGoldMat
   );
   backTopBar.rotation.z = Math.PI / 2;
   backTopBar.position.set(0, 1.70, -1.87);
   sleigh.add(backTopBar);
 
-  // 5. BANCHETA DIN FAȚĂ (matlasată, pentru Moș Crăciun și Elf)
+  // 5. Bancheta din față
+  const bolsterGeo = new THREE.CylinderGeometry(0.068, 0.068, 1.74, 10);
+
   const frontBench = new THREE.Group();
   const fbBase = new THREE.Mesh(new THREE.BoxGeometry(1.76, 0.30, 0.62), darkWoodMat);
   fbBase.position.set(0, 0.77, 0.56);
-  fbBase.castShadow = true;
-  fbBase.receiveShadow = true;
   frontBench.add(fbBase);
 
   const fbCushion = new THREE.Mesh(new THREE.BoxGeometry(1.74, 0.14, 0.66), velvetCushionMat);
   fbCushion.position.set(0, 0.96, 0.56);
-  fbCushion.castShadow = true;
-  fbCushion.receiveShadow = true;
   frontBench.add(fbCushion);
 
-  // Rolă frontală rotunjită pe marginea pernei
-  const fbBolster = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.068, 0.068, 1.74, 16),
-    velvetCushionMat
-  );
+  const fbBolster = new THREE.Mesh(bolsterGeo, velvetCushionMat);
   fbBolster.rotation.z = Math.PI / 2;
   fbBolster.position.set(0, 0.96, 0.88);
   frontBench.add(fbBolster);
@@ -314,11 +323,10 @@ export function createSleigh(options = {}) {
   const fbBackrest = new THREE.Mesh(new THREE.BoxGeometry(1.74, 0.56, 0.14), velvetCushionMat);
   fbBackrest.position.set(0, 1.25, 0.24);
   fbBackrest.rotation.x = -0.12;
-  fbBackrest.castShadow = true;
   frontBench.add(fbBackrest);
 
   const fbTrim = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.032, 0.032, 1.82, 14),
+    new THREE.CylinderGeometry(0.032, 0.032, 1.82, 10),
     brassGoldMat
   );
   fbTrim.rotation.z = Math.PI / 2;
@@ -326,24 +334,17 @@ export function createSleigh(options = {}) {
   frontBench.add(fbTrim);
   sleigh.add(frontBench);
 
-  // 6. BANCHETA DIN SPATE (matlasată, pentru sacul cu cadouri)
+  // 6. Bancheta din spate
   const backBench = new THREE.Group();
   const bbBase = new THREE.Mesh(new THREE.BoxGeometry(1.76, 0.32, 0.86), darkWoodMat);
   bbBase.position.set(0, 0.78, -0.98);
-  bbBase.castShadow = true;
-  bbBase.receiveShadow = true;
   backBench.add(bbBase);
 
   const bbCushion = new THREE.Mesh(new THREE.BoxGeometry(1.74, 0.14, 0.88), velvetCushionMat);
   bbCushion.position.set(0, 0.98, -0.98);
-  bbCushion.castShadow = true;
-  bbCushion.receiveShadow = true;
   backBench.add(bbCushion);
 
-  const bbBolster = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.068, 0.068, 1.74, 16),
-    velvetCushionMat
-  );
+  const bbBolster = new THREE.Mesh(bolsterGeo, velvetCushionMat);
   bbBolster.rotation.z = Math.PI / 2;
   bbBolster.position.set(0, 0.98, -0.54);
   backBench.add(bbBolster);
@@ -351,7 +352,6 @@ export function createSleigh(options = {}) {
   const bbBackrest = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.64, 0.14), velvetCushionMat);
   bbBackrest.position.set(0, 1.33, -1.58);
   bbBackrest.rotation.x = -0.14;
-  bbBackrest.castShadow = true;
   backBench.add(bbBackrest);
 
   const bbFrontTrim = new THREE.Mesh(new THREE.BoxGeometry(1.76, 0.04, 0.04), brassGoldMat);
@@ -359,51 +359,60 @@ export function createSleigh(options = {}) {
   backBench.add(bbFrontTrim);
   sleigh.add(backBench);
 
-  // 7. Felinare din alamă cu sticlă translucidă și miez luminos
+  // 7. Felinare din alamă (fără transmission -> elimină al doilea render pass complet al scenei)
   const lanternLights = [];
-  const lanternGlassMat = new THREE.MeshPhysicalMaterial({
+  const lanternGlassMat = new THREE.MeshStandardMaterial({
     color: 0xfff7d6,
     emissive: 0xffa62b,
-    emissiveIntensity: 0.8,
-    roughness: 0.1,
-    transmission: 0.55,
-    thickness: 0.05,
+    emissiveIntensity: 0.9,
+    roughness: 0.14,
+    metalness: 0.05,
+    transparent: true,
+    opacity: 0.52,
   });
 
   const flameMat = new THREE.MeshBasicMaterial({ color: 0xfffbeb });
+  const lanternBaseGeo = new THREE.CylinderGeometry(0.095, 0.078, 0.075, 6);
+  const lanternGlassGeo = new THREE.CylinderGeometry(0.085, 0.072, 0.20, 6);
+  const lanternBarGeo = new THREE.CylinderGeometry(0.008, 0.008, 0.21, 5);
+  const lanternFlameGeo = new THREE.SphereGeometry(0.032, 8, 8);
+  const lanternCapGeo = new THREE.ConeGeometry(0.115, 0.13, 6);
+  const lanternFinialGeo = new THREE.SphereGeometry(0.024, 8, 8);
 
   [-0.95, 0.95].forEach((xPos) => {
     const lg = new THREE.Group();
-    // Așezat direct pe marginea aurie frontală a saniei (fără suport negru exterior)
     lg.position.set(xPos, 1.51, 1.95);
 
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.078, 0.075, 6), brassGoldMat);
+    const base = new THREE.Mesh(lanternBaseGeo, brassGoldMat);
     base.position.y = 0.02;
     lg.add(base);
 
-    const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.072, 0.20, 6), lanternGlassMat);
+    const glass = new THREE.Mesh(lanternGlassGeo, lanternGlassMat);
     glass.position.y = 0.13;
     lg.add(glass);
 
-    // Bare metalice verticale ale felinarului
+    const barsInst = new THREE.InstancedMesh(lanternBarGeo, darkMetalMat, 6);
     for (let k = 0; k < 6; k++) {
       const a = (k / 6) * Math.PI * 2;
-      const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.21, 6), darkMetalMat);
-      bar.position.set(Math.cos(a) * 0.082, 0.13, Math.sin(a) * 0.082);
-      lg.add(bar);
+      dummy.position.set(Math.cos(a) * 0.082, 0.13, Math.sin(a) * 0.082);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.setScalar(1);
+      dummy.updateMatrix();
+      barsInst.setMatrixAt(k, dummy.matrix);
     }
+    barsInst.instanceMatrix.needsUpdate = true;
+    lg.add(barsInst);
 
-    // Flacără interioară
-    const flame = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), flameMat);
+    const flame = new THREE.Mesh(lanternFlameGeo, flameMat);
     flame.scale.set(0.8, 1.5, 0.8);
     flame.position.y = 0.12;
     lg.add(flame);
 
-    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.115, 0.13, 6), brassGoldMat);
+    const cap = new THREE.Mesh(lanternCapGeo, brassGoldMat);
     cap.position.y = 0.29;
     lg.add(cap);
 
-    const finial = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 10), brassGoldMat);
+    const finial = new THREE.Mesh(lanternFinialGeo, brassGoldMat);
     finial.position.y = 0.37;
     lg.add(finial);
 
@@ -415,25 +424,40 @@ export function createSleigh(options = {}) {
     sleigh.add(lg);
   });
 
-  // 8. Luminițe calde de Crăciun (alb cald + auriu, aspect natural cu bloom)
+  // 8. Luminițe calde de Crăciun (4 InstancedMesh-uri pe culori în loc de 22 materiale/draw calls)
   const fairyBulbs = [];
   const warmBulbColors = [0xffe8a3, 0xffc966, 0xfff3cc, 0xffa94d];
+  const bulbGeo = new THREE.SphereGeometry(0.03, 8, 8);
+  const bulbsByColor = warmBulbColors.map(() => []);
+
   [-0.99, 0.99].forEach((xPos) => {
     for (let i = 0; i < 11; i++) {
-      const t = i / 10;
-      const pt = rimCurve.getPoint(t);
-      const col = warmBulbColors[i % warmBulbColors.length];
-      const bulbMat = new THREE.MeshStandardMaterial({
-        color: col,
-        emissive: col,
-        emissiveIntensity: 1.1,
-        roughness: 0.2,
-      });
-      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 12), bulbMat);
-      bulb.position.set(xPos + (xPos > 0 ? 0.038 : -0.038), pt.y - 0.055, pt.z);
-      sleigh.add(bulb);
-      fairyBulbs.push({ mesh: bulb, phase: i * 0.65 });
+      const pt = rimCurve.getPoint(i / 10);
+      bulbsByColor[i % warmBulbColors.length].push(
+        new THREE.Vector3(xPos + (xPos > 0 ? 0.038 : -0.038), pt.y - 0.055, pt.z)
+      );
     }
+  });
+
+  warmBulbColors.forEach((col, colorIdx) => {
+    const positions = bulbsByColor[colorIdx];
+    const bulbMat = new THREE.MeshStandardMaterial({
+      color: col,
+      emissive: col,
+      emissiveIntensity: 1.1,
+      roughness: 0.2,
+    });
+    const inst = new THREE.InstancedMesh(bulbGeo, bulbMat, positions.length);
+    positions.forEach((p, idx) => {
+      dummy.position.copy(p);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.setScalar(1);
+      dummy.updateMatrix();
+      inst.setMatrixAt(idx, dummy.matrix);
+    });
+    inst.instanceMatrix.needsUpdate = true;
+    sleigh.add(inst);
+    fairyBulbs.push({ mesh: inst, phase: colorIdx * 1.45 });
   });
 
   return { sleigh, lanternLights, fairyBulbs };
