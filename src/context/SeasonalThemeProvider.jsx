@@ -6,7 +6,6 @@ import {
   SEASON_THEME_CLASSES,
   getNextSeasonTransitionMs,
   getWinterSeasonId,
-  isSantaSleighSeason,
   isWinterSeason
 } from "../utils/seasonalTheme";
 
@@ -47,9 +46,6 @@ export const SeasonalThemeProvider = ({ children }) => {
     isWinterSeason()
   );
   const [seasonId, setSeasonId] = useState(() => getWinterSeasonId());
-  const [isSantaSleighAllowed, setIsSantaSleighAllowed] = useState(() =>
-    isSantaSleighSeason()
-  );
   const [seenSeasonId, setSeenSeasonId] = useState(() =>
     readStorage(WINTER_MODAL_SEEN_KEY)
   );
@@ -60,7 +56,6 @@ export const SeasonalThemeProvider = ({ children }) => {
   const hasSeenModal = seenSeasonId === seasonId;
   const isWinter = isWinterSeasonActive && hasSeenModal && winterEnabled;
   const season = isWinter ? SEASONS.WINTER : null;
-  const isSantaSleigh = isWinter && isSantaSleighAllowed;
 
   const setWinterTheme = useCallback(
     (enabled) => {
@@ -106,7 +101,6 @@ export const SeasonalThemeProvider = ({ children }) => {
       setIsWinterSeasonActive(isWinterSeason(now));
       setSeasonId(currentSeasonId);
       setWinterEnabled(readWinterPrefForSeason(currentSeasonId));
-      setIsSantaSleighAllowed(isSantaSleighSeason(now));
 
       const msUntilNextTransition = getNextSeasonTransitionMs(now);
       const delay = Math.min(
@@ -132,7 +126,6 @@ export const SeasonalThemeProvider = ({ children }) => {
         season,
         isWinter,
         isWinterSeasonActive,
-        isSantaSleigh,
         hasSeenModal,
         setWinterTheme,
         toggleWinterTheme

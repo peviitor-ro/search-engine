@@ -9,12 +9,6 @@ export const SEASON_THEME_CLASSES = {
 const JANUARY = 0;
 const DECEMBER = 11;
 
-const ENABLE_SANTA_SLEIGH = true;
-
-export function isSantaSleighSeason(date = new Date()) {
-  return ENABLE_SANTA_SLEIGH && isWinterSeason(date);
-}
-
 export function getActiveSeason(date = new Date()) {
   const month = date.getMonth();
   const day = date.getDate();

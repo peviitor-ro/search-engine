@@ -6,25 +6,26 @@ import { cn } from "@/lib/utils";
 const WinterThemeSwitch = ({ className }) => {
   const { isWinter, isWinterSeasonActive, toggleWinterTheme } =
     useSeasonalTheme();
-  const switchId = useId();
+  const labelId = useId();
 
   if (!isWinterSeasonActive) return null;
 
   return (
-    <label
-      htmlFor={switchId}
+    <div
       className={cn(
-        "inline-flex items-center gap-2 cursor-pointer select-none font-PoppinsRegular text-sm font-medium shrink-0 py-1",
+        "inline-flex items-center gap-2 select-none font-PoppinsRegular text-sm font-medium shrink-0 py-1",
         isWinter ? "text-white" : "text-text_grey",
         className
       )}
     >
-      <span className="sr-only sm:not-sr-only">Atmosferă festivă</span>
+      <span id={labelId} className="sr-only sm:not-sr-only">
+        Atmosferă festivă
+      </span>
       <span className="winter-switch-track">
         <input
-          id={switchId}
           type="checkbox"
           role="switch"
+          aria-labelledby={labelId}
           checked={isWinter}
           onChange={toggleWinterTheme}
           {...{ switch: "" }}
@@ -34,7 +35,7 @@ const WinterThemeSwitch = ({ className }) => {
           <Snowflake className="w-4 h-4" strokeWidth={isWinter ? 2.6 : 2.2} />
         </span>
       </span>
-    </label>
+    </div>
   );
 };
 

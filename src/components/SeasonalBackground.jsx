@@ -278,7 +278,7 @@ const SeasonalBackground = () => {
         createTwinkleStar
       );
 
-      const snowMultiplier = width < 1024 ? 0.5 : 1;
+      const snowMultiplier = width < 1024 ? 0.3 : 1;
       snowflakes = [];
       [
         [656, 1],

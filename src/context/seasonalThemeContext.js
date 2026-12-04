@@ -4,7 +4,6 @@ export const SeasonalThemeContext = createContext({
   season: null,
   isWinter: false,
   isWinterSeasonActive: false,
-  isSantaSleigh: false,
   hasSeenModal: true,
   setWinterTheme: () => {},
   toggleWinterTheme: () => {}
