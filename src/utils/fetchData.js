@@ -165,7 +165,7 @@ export const getNameOfCompanies = async (searchQuery = "") => {
 
     const data = await response.json();
     const companiesArray = data?.companies || [];
-    return companiesArray.map((item) => item.company);
+    return [...new Set(companiesArray.map((item) => item.company))];
   } catch (error) {
     console.error("Error fetching company list:", error);
     return [];

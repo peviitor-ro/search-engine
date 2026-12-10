@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { getData, fetchAndHandleJobs } from "./fetchData";
+import { getData, getNameOfCompanies, fetchAndHandleJobs } from "./fetchData";
 import * as urlManipulation from "./urlManipulation";
 
 describe("getData", () => {
@@ -87,6 +87,37 @@ describe("getData", () => {
     );
 
     await expect(getData("q=qa&page=1")).rejects.toThrow("Solr failed");
+  });
+});
+
+describe("getNameOfCompanies", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it("returns each company name once while preserving API order", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() =>
+        Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              companies: [
+                { company: "ELECTROGRUP SA" },
+                { company: "OTHER COMPANY" },
+                { company: "ELECTROGRUP SA" }
+              ]
+            })
+        })
+      )
+    );
+
+    await expect(getNameOfCompanies("ELECTROGRUP SA")).resolves.toEqual([
+      "ELECTROGRUP SA",
+      "OTHER COMPANY"
+    ]);
   });
 });
 
