@@ -5,16 +5,19 @@
 @font-face {
   font-family: "JustMandrone";
   src: url("./assets/fonts/Just-Mandrawn.ttf") format("truetype");
+  font-display: swap;
 }
 
 @font-face {
   font-family: "PoppinsLight";
   src: url("./assets/fonts/Poppins-Light.ttf") format("truetype");
+  font-display: swap;
 }
 
 @font-face {
   font-family: "PoppinsRegular";
   src: url("./assets/fonts/Poppins-Regular.ttf") format("truetype");
+  font-display: swap;
 }
 
 .landing-page {
@@ -31,32 +34,28 @@
 
 .winter-snow-canvas {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
+  height: 100lvh;
   z-index: -2;
   pointer-events: none;
-  filter: brightness(1.1) contrast(1) saturate(1.05)
-    drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
 }
 
-.winter-lens-blur {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  -webkit-mask-image: radial-gradient(
-    circle at center,
-    transparent 40%,
-    black 90%
+html.winter-theme:not(:has(.winter-keep-bg)) {
+  background-color: #0e254b;
+  background-image: linear-gradient(
+    180deg,
+    #0e254b 0%,
+    #1e4480 50%,
+    #549ae8 100%
   );
-  mask-image: radial-gradient(circle at center, transparent 40%, black 90%);
+  background-attachment: fixed;
 }
 
 html.winter-theme:has(.winter-keep-bg) .winter-snow-canvas,
-html.winter-theme:has(.winter-keep-bg) .winter-lens-blur {
+html.winter-theme:has(.winter-keep-bg) .winter-snow-btn::before {
   display: none;
 }
 
@@ -130,6 +129,117 @@ html.winter-theme .winter-keep-bg .winter-contrast-text strong {
   color: inherit;
 }
 
+html.winter-theme .landing-page:not(.winter-keep-bg) {
+  padding-bottom: 0;
+}
+
+html.winter-theme .landing-page:not(.winter-keep-bg) footer,
+html.winter-theme .rezultate-pagina footer {
+  position: relative;
+  width: 100%;
+  margin-top: auto;
+  margin-bottom: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 34, 68, 0.84),
+    rgba(18, 46, 92, 0.78)
+  );
+  border: none;
+  border-top: 1px solid rgba(235, 246, 255, 0.55);
+  border-radius: 0;
+  padding: 32px 10% 40px;
+  color: #e6f1ff;
+  box-shadow:
+    0 -8px 28px rgba(5, 16, 38, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+@supports (backdrop-filter: blur(10px)) {
+  html.winter-theme .landing-page:not(.winter-keep-bg) footer,
+  html.winter-theme .rezultate-pagina footer {
+    background: linear-gradient(
+      180deg,
+      rgba(14, 34, 68, 0.62),
+      rgba(18, 46, 92, 0.52)
+    );
+    backdrop-filter: blur(10px) saturate(1.15);
+    -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  }
+}
+
+html.winter-theme .landing-page:not(.winter-keep-bg) footer::before,
+html.winter-theme .rezultate-pagina footer::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 0;
+  right: 0;
+  height: 28px;
+  pointer-events: none;
+  z-index: 2;
+  background-image: url("./assets/svg/footer-snow-trim.svg");
+  background-repeat: repeat-x;
+  background-size: 480px 28px;
+  filter: drop-shadow(0 1px 2px rgba(95, 195, 255, 0.45));
+}
+
+html.winter-theme .landing-page:not(.winter-keep-bg) footer h3,
+html.winter-theme .rezultate-pagina footer h3 {
+  color: #ffffff;
+}
+
+html.winter-theme .landing-page:not(.winter-keep-bg) footer a,
+html.winter-theme .rezultate-pagina footer a {
+  color: #e6f1ff;
+  transition: color 0.15s ease;
+}
+
+html.winter-theme .landing-page:not(.winter-keep-bg) footer a:hover,
+html.winter-theme .rezultate-pagina footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+html.winter-theme .landing-page:not(.winter-keep-bg) footer img,
+html.winter-theme .rezultate-pagina footer img {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+html.winter-theme .landing-page:not(.winter-keep-bg) footer a:hover img,
+html.winter-theme .rezultate-pagina footer a:hover img {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+@media (forced-colors: active) {
+  html.winter-theme .landing-page:not(.winter-keep-bg) footer,
+  html.winter-theme .rezultate-pagina footer {
+    border: none;
+    border-top: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  html.winter-theme .landing-page:not(.winter-keep-bg) footer::before,
+  html.winter-theme .rezultate-pagina footer::before {
+    display: none;
+  }
+
+  html.winter-theme .landing-page:not(.winter-keep-bg) footer img,
+  html.winter-theme .rezultate-pagina footer img {
+    filter: none;
+  }
+}
+
+.job-list-item:nth-child(n + 5) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 210px;
+}
+
 html.winter-theme
   nav[aria-label="Paginare rezultate"]
   button:not(.bg-background_green),
@@ -166,10 +276,6 @@ html.winter-theme .winter-snow-btn-round::before {
   background-image: url("./assets/svg/snow-cap-circle.svg");
 }
 
-.winter-santa-hat {
-  display: none;
-}
-
 @keyframes winter-logo-pop {
   0% {
     transform: scale(0);
@@ -180,128 +286,309 @@ html.winter-theme .winter-snow-btn-round::before {
   }
 }
 
-@keyframes winter-holiday-glow {
+@keyframes winter-holiday-glow-layer {
   0%,
   100% {
-    filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.65))
-      drop-shadow(0 0 4.5px rgba(251, 191, 36, 0.42));
-  }
-  25% {
-    filter: drop-shadow(0 0 2px rgba(239, 68, 68, 0.65))
-      drop-shadow(0 0 4.5px rgba(248, 113, 113, 0.42));
+    opacity: 0.45;
+    transform: translate3d(-3px, 0, 0) scale(0.96);
   }
   50% {
-    filter: drop-shadow(0 0 2px rgba(16, 185, 129, 0.65))
-      drop-shadow(0 0 4.5px rgba(52, 211, 153, 0.42));
-  }
-  75% {
-    filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0.65))
-      drop-shadow(0 0 4.5px rgba(125, 211, 252, 0.42));
+    opacity: 0.9;
+    transform: translate3d(3px, 0, 0) scale(1.04);
   }
 }
 
 @keyframes winter-santa-hat-drop {
   0% {
     opacity: 0;
-    transform: translateY(-10px) scale(0) rotate(-28deg);
+    transform: translate3d(0, -10px, 0) scale(0) rotate(-28deg);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1) rotate(-14deg);
+    transform: translate3d(0, 0, 0) scale(1) rotate(-14deg);
   }
 }
 
-html.winter-theme .winter-logo-svg {
-  width: 107px;
+.winter-logo-wrapper.winter-logo-festive {
+  isolation: isolate;
+}
+
+.winter-logo-wrapper.winter-logo-festive::after {
+  content: "";
+  position: absolute;
+  left: 33%;
+  right: -4px;
+  top: 3px;
+  bottom: 5px;
+  z-index: -1;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.7),
+    rgba(239, 68, 68, 0.65),
+    rgba(16, 185, 129, 0.65),
+    rgba(56, 189, 248, 0.7)
+  );
+  filter: blur(7px);
+  opacity: 0;
+  will-change: opacity, transform;
+  animation: winter-holiday-glow-layer 4.2s ease-in-out 0.72s infinite;
+}
+
+.winter-logo-text {
+  display: inline-flex;
+  align-items: baseline;
   height: 32px;
-  overflow: visible;
+  font-family: "JustMandrone", sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 32px;
+  color: #ffffff;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  paint-order: fill stroke;
+  -webkit-text-stroke: 0.2px rgba(14, 37, 75, 0.88);
 }
 
-html.winter-theme .winter-logo-svg g[clip-path] {
-  clip-path: none;
-}
-
-html.winter-theme .winter-logo-svg g[mask] {
-  mask: none;
-}
-
-html.winter-theme .winter-logo-svg g[mask] > path {
-  fill: #f4f9ff;
+.winter-logo-letter {
+  display: inline-block;
+  line-height: 1;
   transform: scale(0);
-  transform-origin: 50% 50%;
-  transform-box: fill-box;
+  transform-origin: 50% 60%;
+  will-change: transform;
   animation: winter-logo-pop 0.52s cubic-bezier(0.74, 1.72, 0.57, 1.01)
-    var(--pop-delay) forwards;
+    var(--pop-delay, 0.05s) forwards;
 }
 
-html.winter-theme .winter-logo-svg g[mask] > path:nth-child(n + 3) {
-  animation:
-    winter-logo-pop 0.52s cubic-bezier(0.74, 1.72, 0.57, 1.01) var(--pop-delay)
-      forwards,
-    winter-holiday-glow 4.8s ease-in-out var(--glow-delay) infinite;
-}
-
-html.winter-theme .winter-logo-svg g[mask] > path:nth-child(1) {
-  --pop-delay: 0.064s;
-}
-html.winter-theme .winter-logo-svg g[mask] > path:nth-child(2) {
-  --pop-delay: 0.128s;
-}
-html.winter-theme .winter-logo-svg g[mask] > path:nth-child(3) {
-  --pop-delay: 0.192s;
-  --glow-delay: 1.05s;
-}
-html.winter-theme .winter-logo-svg g[mask] > path:nth-child(4) {
-  --pop-delay: 0.256s;
-  --glow-delay: 1.45s;
-}
-html.winter-theme .winter-logo-svg g[mask] > path:nth-child(5) {
-  --pop-delay: 0.32s;
-  --glow-delay: 1.85s;
-}
-html.winter-theme .winter-logo-svg g[mask] > path:nth-child(6) {
-  --pop-delay: 0.384s;
-  --glow-delay: 2.25s;
-}
-html.winter-theme .winter-logo-svg g[mask] > path:nth-child(7) {
-  --pop-delay: 0.448s;
-  --glow-delay: 2.65s;
-}
-html.winter-theme .winter-logo-svg g[mask] > path:nth-child(8) {
-  --pop-delay: 0.512s;
-  --glow-delay: 3.05s;
-}
-
-html.winter-theme .winter-santa-hat {
+.winter-logo-festive .winter-santa-hat {
   display: block;
   position: absolute;
-  top: -4.5px;
+  top: -3.5px;
   left: -5.5px;
   width: 21px;
   height: 17px;
   pointer-events: none;
   transform-origin: 55% 85%;
   opacity: 0;
-  filter: drop-shadow(0 1px 1.5px rgba(15, 35, 50, 0.25));
-  animation: winter-santa-hat-drop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.85s
+  will-change: transform, opacity;
+  animation: winter-santa-hat-drop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.48s
     forwards;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html.winter-theme {
-    animation: none;
+.winter-festive-phrase {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  isolation: isolate;
+  font-family: "JustMandrone", sans-serif;
+  font-weight: 400;
+  color: #f4f9ff;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.winter-festive-phrase::after {
+  content: "";
+  position: absolute;
+  inset: 14% -8px 18% -8px;
+  z-index: -1;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.7),
+    rgba(239, 68, 68, 0.65),
+    rgba(16, 185, 129, 0.65),
+    rgba(56, 189, 248, 0.7)
+  );
+  filter: blur(10px);
+  opacity: 0;
+  will-change: opacity, transform;
+  animation: winter-holiday-glow-layer 4.2s ease-in-out 1.45s infinite;
+}
+
+.winter-festive-letter {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  transform: scale(0);
+  transform-origin: 50% 60%;
+  animation: winter-logo-pop 0.52s cubic-bezier(0.74, 1.72, 0.57, 1.01)
+    var(--pop-delay, 0.5s) forwards;
+}
+
+.winter-festive-i-stem {
+  display: inline-block;
+  line-height: 1;
+  clip-path: inset(32.5% 0 0 0);
+}
+
+.winter-festive-bauble {
+  position: absolute;
+  top: -0.06em;
+  left: 50%;
+  width: 0.29em;
+  height: 0.3em;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+.winter-festive-breve {
+  position: absolute;
+  top: 0.14em;
+  left: 50%;
+  width: 0.38em;
+  height: 0.16em;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.winter-switch-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.winter-switch-input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 9999px;
+  background-color: #e2e8f0;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  cursor: pointer;
+  accent-color: #2f7973;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.winter-switch-input:checked {
+  background-color: rgba(12, 34, 68, 0.58);
+  border-color: rgba(186, 230, 253, 0.55);
+  box-shadow:
+    inset 0 1px 4px rgba(4, 14, 34, 0.45),
+    0 0 8px rgba(56, 189, 248, 0.22);
+}
+
+.winter-switch-input:focus-visible {
+  outline: 3px solid #f3781d;
+  outline-offset: 3px;
+}
+
+.winter-switch-thumb {
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #2f7973;
+  pointer-events: none;
+  transform: translate(0, -50%) rotate(0deg);
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.2s ease,
+    filter 0.2s ease;
+}
+
+.winter-switch-input:checked + .winter-switch-thumb {
+  color: #ffffff;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 7px rgba(125, 211, 252, 0.9));
+  transform: translate(20px, -50%) rotate(90deg) scale(1.1);
+}
+
+dialog.winter-welcome-dialog {
+  padding: 0;
+  border: 1px solid rgba(226, 240, 255, 0.45);
+  border-radius: 20px;
+  max-width: min(440px, calc(100% - 2rem));
+  width: 100%;
+  background: linear-gradient(160deg, #0d234a 0%, #163a70 55%, #1d4a88 100%);
+  color: #f4f9ff;
+  box-shadow:
+    0 24px 60px rgba(4, 14, 34, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  overflow: auto;
+}
+
+dialog.winter-welcome-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.winter-welcome-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(6, 18, 42, 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+dialog.winter-welcome-dialog::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+  pointer-events: none;
+  background-image: url("./assets/svg/footer-snow-trim.svg");
+  background-repeat: repeat-x;
+  background-size: 480px 28px;
+  background-position: 0 -4px;
+  filter: drop-shadow(0 1px 2px rgba(95, 195, 255, 0.45));
+}
+
+@media (forced-colors: active) {
+  dialog.winter-welcome-dialog {
+    border: 2px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
   }
 
-  html.winter-theme .winter-logo-svg g[mask] > path {
+  dialog.winter-welcome-dialog::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-logo-letter,
+  .winter-festive-letter {
     animation: none;
+    opacity: 1;
     transform: none;
   }
 
-  html.winter-theme .winter-logo-svg g[mask] > path:nth-child(n + 3) {
-    filter: drop-shadow(0 0 1.5px rgba(245, 158, 11, 0.35));
+  .winter-logo-wrapper.winter-logo-festive::after,
+  .winter-festive-phrase::after {
+    animation: none;
+    opacity: 0.6;
   }
 
-  html.winter-theme .winter-santa-hat {
+  .winter-switch-thumb {
+    transition: none;
+  }
+
+  .winter-switch-input:checked + .winter-switch-thumb {
+    transform: translate(20px, -50%);
+  }
+
+  .winter-logo-festive .winter-santa-hat {
     animation: none;
     opacity: 1;
     transform: rotate(-14deg);
@@ -462,11 +749,17 @@ html.winter-theme .winter-santa-hat {
   }
 }
 
-/* Accessibility: Add visible black focus outline for keyboard navigation */
+/* Accessibility: Add visible focus outline for keyboard navigation */
 button:focus-visible,
 input[type="submit"]:focus-visible,
 button[type="submit"]:focus-visible,
 a:focus-visible {
   outline: 2px solid #000 !important;
+  outline-offset: 2px;
+}
+
+dialog.winter-welcome-dialog button:focus-visible,
+html.winter-theme footer a:focus-visible {
+  outline: 2px solid #ffffff !important;
   outline-offset: 2px;
 }

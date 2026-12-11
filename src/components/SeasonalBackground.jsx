@@ -1,36 +1,64 @@
 import { useEffect, useRef } from "react";
 import { useSeasonalTheme } from "../context/seasonalThemeContext";
 
-const NUM_STARS = 250;
+const NUM_STATIC_STARS = 200;
+const NUM_TWINKLE_STARS = 50;
 const MILKY_WAY_STAR_COUNT = 600;
 const HOVER_RADIUS = 150;
+const HOVER_RADIUS_SQ = HOVER_RADIUS * HOVER_RADIUS;
+const SWIRL_RADIUS = 200;
+const SWIRL_RADIUS_SQ = SWIRL_RADIUS * SWIRL_RADIUS;
 const MAX_FADE_OPACITY = 0.2;
+const PARALLAX_PADDING = 24;
+
+const STAR_PALETTE = [
+  { threshold: 0.1, rgb: "160, 190, 255" },
+  { threshold: 0.2, rgb: "255, 100, 100" },
+  { threshold: 0.8, rgb: "255, 255, 255" },
+  { threshold: 1.0, rgb: "255, 230, 150" }
+];
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
 
-function generateStarColor() {
+function pickStarColorIndex() {
   const spectralType = Math.random();
-  let r, g, b;
-  if (spectralType < 0.1) {
-    r = 160;
-    g = 190;
-    b = 255;
-  } else if (spectralType < 0.2) {
-    r = 255;
-    g = 100;
-    b = 100;
-  } else if (spectralType < 0.8) {
-    r = 255;
-    g = 255;
-    b = 255;
-  } else {
-    r = 255;
-    g = 230;
-    b = 150;
+  for (let i = 0; i < STAR_PALETTE.length; i++) {
+    if (spectralType < STAR_PALETTE[i].threshold) return i;
   }
-  return `${r}, ${g}, ${b}`;
+  return STAR_PALETTE.length - 1;
+}
+
+// Pre-renders one soft-glow star sprite per spectral color to avoid per-frame gradients
+function createStarSprites() {
+  const size = 24;
+  const center = size / 2;
+  return STAR_PALETTE.map(({ rgb }) => {
+    const sprite = document.createElement("canvas");
+    sprite.width = size;
+    sprite.height = size;
+    const sCtx = sprite.getContext("2d");
+    if (!sCtx) return sprite;
+
+    const grad = sCtx.createRadialGradient(
+      center,
+      center,
+      1.5,
+      center,
+      center,
+      center
+    );
+    grad.addColorStop(0, `rgba(${rgb}, 1)`);
+    grad.addColorStop(0.25, `rgba(${rgb}, 0.55)`);
+    grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+    sCtx.fillStyle = grad;
+    sCtx.beginPath();
+    sCtx.arc(center, center, center, 0, Math.PI * 2);
+    sCtx.fill();
+
+    return sprite;
+  });
 }
 
 const SeasonalBackground = () => {
@@ -55,16 +83,13 @@ const SeasonalBackground = () => {
     let parallaxY = 0;
 
     let snowflakes = [];
-    let stars = [];
-    let milkyWayStars = [];
+    let twinkleStars = [];
 
-    const milkyWay = {
-      centerX: 0,
-      centerY: 0,
-      width: 0,
-      length: 0,
-      angle: -Math.PI / 20
-    };
+    const starSprites = createStarSprites();
+
+    // Offscreen canvas holding the sky gradient, Milky Way, and static stars
+    const skyCanvas = document.createElement("canvas");
+    const skyCtx = skyCanvas.getContext("2d");
 
     // Pre-render a single blurred snowflake sprite to reuse across particles
     const snowTemplate = document.createElement("canvas");
@@ -83,10 +108,11 @@ const SeasonalBackground = () => {
       if (mouse.x === null) return 1;
       const dx = x - mouse.x;
       const dy = y - mouse.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < HOVER_RADIUS) {
+      const distSq = dx * dx + dy * dy;
+      if (distSq < HOVER_RADIUS_SQ) {
         return (
-          MAX_FADE_OPACITY + (dist / HOVER_RADIUS) * (1 - MAX_FADE_OPACITY)
+          MAX_FADE_OPACITY +
+          (Math.sqrt(distSq) / HOVER_RADIUS) * (1 - MAX_FADE_OPACITY)
         );
       }
       return 1;
@@ -108,20 +134,22 @@ const SeasonalBackground = () => {
         this.windOffset = Math.random() * 100;
       }
 
-      update() {
-        this.y += this.speedY;
-        this.x += this.speedX + Math.sin(this.y * 0.01 + this.windOffset) * 0.5;
+      update(dt) {
+        this.y += this.speedY * dt;
+        this.x +=
+          (this.speedX + Math.sin(this.y * 0.01 + this.windOffset) * 0.5) * dt;
 
         if (mouse.x !== null && mouse.y !== null) {
           const dx = mouse.x - this.x;
           const dy = mouse.y - this.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const distSq = dx * dx + dy * dy;
 
-          if (dist < 200) {
-            const force = (1 - dist / 200) * 0.15;
+          if (distSq < SWIRL_RADIUS_SQ) {
+            const dist = Math.sqrt(distSq);
+            const force = (1 - dist / SWIRL_RADIUS) * 0.15;
             const angle = Math.atan2(dy, dx) + Math.PI / 2;
-            this.x += Math.cos(angle) * force * 15;
-            this.y += Math.sin(angle) * force * 15;
+            this.x += Math.cos(angle) * force * 15 * dt;
+            this.y += Math.sin(angle) * force * 15 * dt;
           }
         }
 
@@ -143,93 +171,119 @@ const SeasonalBackground = () => {
           this.radius * 4,
           this.radius * 4
         );
-        ctx.globalAlpha = 1;
       }
     }
 
-    const createStar = () => {
-      const biasedY = Math.pow(Math.random(), 2.5) * height;
-      return {
-        x: Math.random() * width,
-        y: biasedY,
-        radius: Math.random() * 1.2 + 0.3,
-        baseOpacity: Math.random() * 0.3 + 0.3,
-        opacity: 0,
-        flickerSpeed: Math.random() * 0.04 + 0.01,
-        flickerPhase: Math.random() * Math.PI * 2,
-        color: generateStarColor(),
-        glow: Math.random() < 0.4
+    const createTwinkleStar = () => ({
+      x: Math.random() * width,
+      y: Math.pow(Math.random(), 2.2) * height,
+      radius: Math.random() * 1.2 + 0.5,
+      baseOpacity: Math.random() * 0.35 + 0.35,
+      flickerSpeed: Math.random() * 0.04 + 0.015,
+      flickerPhase: Math.random() * Math.PI * 2,
+      colorIndex: pickStarColorIndex()
+    });
+
+    const renderStaticSkyLayer = () => {
+      if (!skyCtx) return;
+
+      const skyWidth = width + PARALLAX_PADDING * 2;
+      const skyHeight = height + PARALLAX_PADDING * 2;
+      skyCanvas.width = skyWidth;
+      skyCanvas.height = skyHeight;
+
+      const skyGrad = skyCtx.createLinearGradient(0, 0, 0, skyHeight);
+      skyGrad.addColorStop(0, "#0E254B");
+      skyGrad.addColorStop(0.5, "#1E4480");
+      skyGrad.addColorStop(1, "#549AE8");
+      skyCtx.fillStyle = skyGrad;
+      skyCtx.fillRect(0, 0, skyWidth, skyHeight);
+
+      const drawStaticStar = (x, y, radius, opacity, colorIndex, hasGlow) => {
+        const rgb = STAR_PALETTE[colorIndex].rgb;
+        if (hasGlow) {
+          const sprite = starSprites[colorIndex];
+          const drawSize = radius * 8;
+          skyCtx.globalAlpha = opacity * 0.7;
+          skyCtx.drawImage(
+            sprite,
+            x - drawSize / 2,
+            y - drawSize / 2,
+            drawSize,
+            drawSize
+          );
+          skyCtx.globalAlpha = 1;
+        }
+        skyCtx.beginPath();
+        skyCtx.fillStyle = `rgba(${rgb}, ${opacity})`;
+        skyCtx.arc(x, y, radius, 0, Math.PI * 2);
+        skyCtx.fill();
       };
-    };
 
-    const createMilkyWayStar = () => {
-      const posX = (Math.random() - 0.5) * milkyWay.length;
-      const posY =
-        0.00002 * posX * posX + (Math.random() - 0.5) * milkyWay.width;
-
-      const rotatedX =
-        posX * Math.cos(milkyWay.angle) - posY * Math.sin(milkyWay.angle);
-      const rotatedY =
-        posX * Math.sin(milkyWay.angle) + posY * Math.cos(milkyWay.angle);
-
-      return {
-        x: milkyWay.centerX + rotatedX,
-        y: height * 0.25 + rotatedY,
-        radius: Math.random() * 0.7 + 0.2,
-        baseOpacity: Math.random() * 0.4 + 0.2,
-        opacity: 0,
-        flickerSpeed: Math.random() * 0.05 + 0.02,
-        flickerPhase: Math.random() * Math.PI * 2,
-        color: generateStarColor(),
-        glow: Math.random() < 0.4
-      };
-    };
-
-    const drawStarInstance = (star, offsetX = 0, offsetY = 0) => {
-      const x = star.x + offsetX;
-      const y = star.y + offsetY;
-      if (star.glow) {
-        const glowRadius = star.radius * 4;
-        const grad = ctx.createRadialGradient(
+      for (let i = 0; i < NUM_STATIC_STARS; i++) {
+        const x = Math.random() * skyWidth;
+        const y = Math.pow(Math.random(), 2.5) * skyHeight;
+        const radius = Math.random() * 1.2 + 0.3;
+        const opacity = Math.random() * 0.3 + 0.3;
+        drawStaticStar(
           x,
           y,
-          star.radius,
-          x,
-          y,
-          glowRadius
+          radius,
+          opacity,
+          pickStarColorIndex(),
+          Math.random() < 0.4
         );
-        grad.addColorStop(0, `rgba(${star.color}, ${star.opacity * 0.3})`);
-        grad.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(x, y, glowRadius, 0, Math.PI * 2);
-        ctx.fill();
       }
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(${star.color}, ${star.opacity})`;
-      ctx.arc(x, y, star.radius, 0, Math.PI * 2);
-      ctx.fill();
+
+      const milkyWayLength = skyWidth * 1.2;
+      const milkyWayWidth = skyHeight / 4;
+      const angle = -Math.PI / 20;
+      const cosA = Math.cos(angle);
+      const sinA = Math.sin(angle);
+      const centerX = skyWidth / 2;
+      const centerY = skyHeight * 0.25;
+
+      for (let i = 0; i < MILKY_WAY_STAR_COUNT; i++) {
+        const posX = (Math.random() - 0.5) * milkyWayLength;
+        const posY =
+          0.00002 * posX * posX + (Math.random() - 0.5) * milkyWayWidth;
+        const x = centerX + posX * cosA - posY * sinA;
+        const y = centerY + posX * sinA + posY * cosA;
+        const radius = Math.random() * 0.7 + 0.2;
+        const opacity = Math.random() * 0.4 + 0.2;
+        drawStaticStar(
+          x,
+          y,
+          radius,
+          opacity,
+          pickStarColorIndex(),
+          Math.random() < 0.4
+        );
+      }
     };
+
+    const getViewportSize = () => ({
+      w: window.innerWidth,
+      h: Math.max(window.innerHeight, canvas.clientHeight || window.innerHeight)
+    });
 
     const resize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      milkyWay.centerX = width / 2;
-      milkyWay.centerY = height / 2 + 50;
-      milkyWay.width = height / 4;
-      milkyWay.length = width * 1.2;
+      const { w, h } = getViewportSize();
+      width = canvas.width = w;
+      height = canvas.height = h;
 
-      stars = Array.from({ length: NUM_STARS }, createStar);
-      milkyWayStars = Array.from(
-        { length: MILKY_WAY_STAR_COUNT },
-        createMilkyWayStar
+      renderStaticSkyLayer();
+      twinkleStars = Array.from(
+        { length: NUM_TWINKLE_STARS },
+        createTwinkleStar
       );
-      const snowMultiplier = width < 768 ? 0.4 : width >= 1024 ? 1.5 : 1;
+
+      const snowMultiplier = width < 1024 ? 0.3 : 1;
       snowflakes = [];
       [
-        [600, 1],
-        [100, 2],
-        [25, 3]
+        [656, 1],
+        [116, 2],
+        [28, 3]
       ].forEach(([count, layer]) => {
         const scaledCount = Math.round(count * snowMultiplier);
         for (let i = 0; i < scaledCount; i++) {
@@ -238,54 +292,122 @@ const SeasonalBackground = () => {
       });
     };
 
-    const renderFrame = (shouldUpdate) => {
-      ctx.clearRect(0, 0, width, height);
-
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
-      skyGrad.addColorStop(0, "#0B1F3F");
-      skyGrad.addColorStop(0.5, "#1A3B6F");
-      skyGrad.addColorStop(1, "#4A90E2");
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, width, height);
-
+    const renderFrame = (shouldUpdate, dt = 1) => {
       if (shouldUpdate) {
-        parallaxX += (mouseNormalized.x * 50 - parallaxX) * 0.01;
-        parallaxY += (mouseNormalized.y * 30 - parallaxY) * 0.01;
+        const lerp = 1 - Math.pow(1 - 0.01, dt);
+        parallaxX += (mouseNormalized.x * 50 - parallaxX) * lerp;
+        parallaxY += (mouseNormalized.y * 30 - parallaxY) * lerp;
       }
 
-      [stars, milkyWayStars].forEach((group, idx) => {
-        const factor = idx === 0 ? 0.3 : 0.2;
-        for (const s of group) {
-          if (shouldUpdate) {
-            s.flickerPhase += s.flickerSpeed;
-          }
-          const baseOp = clamp(
-            s.baseOpacity + Math.sin(s.flickerPhase) * 0.1,
-            0.05,
-            1
-          );
-          const ox = parallaxX * s.radius * factor;
-          const oy = parallaxY * s.radius * factor;
-          s.opacity = baseOp * getFadeOpacity(s.x + ox, s.y + oy);
-          drawStarInstance(s, ox, oy);
+      const skyOffsetX = clamp(
+        parallaxX * 0.25,
+        -PARALLAX_PADDING,
+        PARALLAX_PADDING
+      );
+      const skyOffsetY = clamp(
+        parallaxY * 0.25,
+        -PARALLAX_PADDING,
+        PARALLAX_PADDING
+      );
+
+      ctx.globalAlpha = 1;
+      ctx.drawImage(
+        skyCanvas,
+        -PARALLAX_PADDING + skyOffsetX,
+        -PARALLAX_PADDING + skyOffsetY
+      );
+
+      for (const s of twinkleStars) {
+        if (shouldUpdate) {
+          s.flickerPhase += s.flickerSpeed * dt;
         }
-      });
+        const baseOp = clamp(
+          s.baseOpacity + Math.sin(s.flickerPhase) * 0.2,
+          0.08,
+          1
+        );
+        const x = s.x + parallaxX * s.radius * 0.3;
+        const y = s.y + parallaxY * s.radius * 0.3;
+        const drawSize = s.radius * 7;
+
+        ctx.globalAlpha = baseOp * getFadeOpacity(x, y);
+        ctx.drawImage(
+          starSprites[s.colorIndex],
+          x - drawSize / 2,
+          y - drawSize / 2,
+          drawSize,
+          drawSize
+        );
+      }
 
       for (const flake of snowflakes) {
         if (shouldUpdate) {
-          flake.update();
+          flake.update(dt);
         }
         flake.draw();
       }
+      ctx.globalAlpha = 1;
     };
 
     const reducedMotion =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const animate = () => {
-      renderFrame(true);
+    let lastTimestamp = 0;
+    let minFrameMs = 0;
+
+    const updateFrameBudget = () => {
+      const lowCores =
+        typeof navigator !== "undefined" &&
+        navigator.hardwareConcurrency > 0 &&
+        navigator.hardwareConcurrency <= 4;
+      minFrameMs = lowCores || width < 768 ? 1000 / 30 : 0;
+    };
+
+    // Normalizes movement to 60fps via deltaTime and throttles to 30fps on low-power/mobile devices
+    const animate = (timestamp) => {
       rafId = window.requestAnimationFrame(animate);
+
+      if (lastTimestamp === 0) {
+        lastTimestamp = timestamp;
+        renderFrame(true, 1);
+        return;
+      }
+
+      const elapsed = timestamp - lastTimestamp;
+      if (minFrameMs > 0 && elapsed < minFrameMs) {
+        return;
+      }
+
+      if (window.getComputedStyle(canvas).display === "none") {
+        lastTimestamp = timestamp;
+        return;
+      }
+
+      lastTimestamp = timestamp;
+      const dt = Math.min(elapsed / (1000 / 60), 3);
+      renderFrame(true, dt);
+    };
+
+    const startLoop = () => {
+      if (reducedMotion || rafId !== null || document.hidden) return;
+      lastTimestamp = 0;
+      rafId = window.requestAnimationFrame(animate);
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
     };
 
     const handleMouseMove = (e) => {
@@ -300,46 +422,51 @@ const SeasonalBackground = () => {
       mouse.y = null;
     };
 
+    let resizeTimer = null;
     const handleResize = () => {
-      resize();
-      if (reducedMotion) {
-        renderFrame(false);
-      }
+      if (resizeTimer !== null) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeTimer = null;
+        const { w, h } = getViewportSize();
+        // Ignore mobile address-bar height jitter so the canvas isn't cleared mid-scroll
+        if (w === width && h <= height) return;
+        resize();
+        updateFrameBudget();
+        renderFrame(false, 0);
+      }, 150);
     };
 
     window.addEventListener("resize", handleResize);
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("mouseleave", handleMouseLeave);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     resize();
-    if (reducedMotion) {
-      renderFrame(false);
-    } else {
-      animate();
+    updateFrameBudget();
+    renderFrame(false, 0);
+    if (!reducedMotion) {
+      startLoop();
     }
 
     return () => {
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-      }
+      stopLoop();
+      if (resizeTimer !== null) window.clearTimeout(resizeTimer);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseleave", handleMouseLeave);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, [isWinter]);
 
   if (!isWinter) return null;
 
   return (
-    <>
-      <canvas
-        id="snow-canvas"
-        ref={canvasRef}
-        className="winter-snow-canvas"
-        aria-hidden="true"
-      />
-      <div className="winter-lens-blur" aria-hidden="true" />
-    </>
+    <canvas
+      id="snow-canvas"
+      ref={canvasRef}
+      className="winter-snow-canvas"
+      aria-hidden="true"
+    />
   );
 };
 

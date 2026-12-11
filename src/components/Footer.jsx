@@ -17,7 +17,7 @@ const Footer = () => {
   const year = new Date().getFullYear();
   return (
     <footer className="w-[80%] flex flex-col gap-2 border-t border-border_grey pt-[20px] mb-5 lg:px-0">
-      <section className="flex justify-between flex-wrap items-start md:!gap-1">
+      <section className="w-full max-w-[1440px] mx-auto flex justify-between flex-wrap items-start md:!gap-1">
         <TooltipProvider delayDuration={200}>
           <div className="flex gap-4 mx-auto justify-between items-center xs:mb-5 md:mx-0">
             {/* LinkedIn */}
@@ -32,6 +32,7 @@ const Footer = () => {
                   <img
                     src={linkedin}
                     alt="linkedin icon"
+                    loading="lazy"
                     className="max-w-[100px]"
                   />
                 </Link>
@@ -72,6 +73,7 @@ const Footer = () => {
                   <img
                     src={discord}
                     alt="discord icon"
+                    loading="lazy"
                     className="max-w-[100px]"
                   />
                 </Link>
@@ -93,6 +95,7 @@ const Footer = () => {
                   <img
                     src={github}
                     alt="github icon"
+                    loading="lazy"
                     className="max-w-[100px]"
                   />
                 </Link>
@@ -111,7 +114,12 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="mx-1"
                 >
-                  <img src={jitsi} alt="jitsi icon" className="max-w-[100px]" />
+                  <img
+                    src={jitsi}
+                    alt="jitsi icon"
+                    loading="lazy"
+                    className="max-w-[100px]"
+                  />
                 </Link>
               </TooltipTrigger>
               <TooltipContent className="bg-text_grey text-white px-3 py-1.5 rounded-md text-sm">
@@ -128,7 +136,12 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="mx-1"
                 >
-                  <img src={dev} alt="dev icon" className="max-w-[100px]" />
+                  <img
+                    src={dev}
+                    alt="dev icon"
+                    loading="lazy"
+                    className="max-w-[100px]"
+                  />
                 </Link>
               </TooltipTrigger>
               <TooltipContent className="bg-text_grey text-white px-3 py-1.5 rounded-md text-sm">
@@ -146,7 +159,7 @@ const Footer = () => {
           </div>
         </TooltipProvider>
 
-        <div className="flex items-start  gap-5 flex-wrap sm:flex-row sm:items-center md:mx-0 md:gap-25 md:flex-wrap md:items-start md:flex-row lg:flex-wrap lg:gap-20">
+        <div className="flex flex-col w-full items-start gap-5 md:w-auto md:mx-0 md:flex-row md:flex-wrap md:items-start lg:gap-20">
           <div className="flex flex-col gap-1">
             <h3>
               <strong>Implică-te!</strong>
@@ -205,7 +218,7 @@ const Footer = () => {
           </div>
         </div>
       </section>
-      <section className="winter-contrast-text flex flex-col items-center mt-[20px] text-steel_grey lg:flex-row lg:gap-4">
+      <section className="winter-contrast-text w-full max-w-[1440px] mx-auto flex flex-col items-center mt-[20px] text-steel_grey lg:flex-row lg:gap-4">
         <p> © {year} - Toate drepturile rezervate</p>
         <Link
           to="https://www.oportunitatisicariere.ro"
