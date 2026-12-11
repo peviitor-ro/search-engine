@@ -1,0 +1,433 @@
+<svg width="376" height="251" viewBox="0 0 376 251" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sleighHullGrad" x1="198" y1="98" x2="346" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F25449"/>
+      <stop offset="52%" stop-color="#E0353E"/>
+      <stop offset="100%" stop-color="#B91F2C"/>
+    </linearGradient>
+    <linearGradient id="goldRunnerGrad" x1="190" y1="186" x2="362" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0AE2E"/>
+      <stop offset="48%" stop-color="#FFE07D"/>
+      <stop offset="100%" stop-color="#F2B43B"/>
+    </linearGradient>
+    <linearGradient id="trailSwirlGrad" x1="36" y1="210" x2="218" y2="146" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#DCEEFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="goldArcGrad" x1="56" y1="205" x2="220" y2="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD166" stop-opacity="0"/>
+      <stop offset="42%" stop-color="#FFD970" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF5C4" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="baubleRedGrad" x1="122" y1="134" x2="148" y2="162" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF855E"/>
+      <stop offset="52%" stop-color="#E63946"/>
+      <stop offset="100%" stop-color="#B81D2A"/>
+    </linearGradient>
+    <linearGradient id="baubleBlueGrad" x1="28" y1="176" x2="50" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9AD6FF"/>
+      <stop offset="55%" stop-color="#48A0E8"/>
+      <stop offset="100%" stop-color="#2B6CB0"/>
+    </linearGradient>
+    <linearGradient id="baubleGoldGrad" x1="282" y1="172" x2="306" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2B0"/>
+      <stop offset="52%" stop-color="#F6BD41"/>
+      <stop offset="100%" stop-color="#D4891C"/>
+    </linearGradient>
+    <clipPath id="scarfTailLowerClip">
+      <path d="M258 41C247 49 235 55 224 58.5C216 60.5 208 62.5 206 67C207 71 214 73 222 70C234 66 247 58.5 259 49Z"/>
+    </clipPath>
+    <clipPath id="scarfTailUpperClip">
+      <path d="M259.5 37.6C249 39.2 240 42.5 230 44C219 45.5 211 40.5 201 45C196 47 195 52 199 55C208 60 219 56 230 56.5C240 57 250 53.5 260 45.5Z"/>
+    </clipPath>
+    <clipPath id="scarfCollarClip">
+      <path d="M257.8 36.4C262.8 39.2 269.8 39.4 274.8 37.6C276.2 40.1 275.8 43.6 273.2 45.4C267.8 47.6 260.8 47 256.2 43.8C254.9 41.6 255.4 38.2 257.8 36.4Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Soft Winter Sky Clouds (matching racheta.svg cloud placements) -->
+  <g opacity="0.26">
+    <path d="M108 73C108 68.6 101.5 65.9 96.9 66.2C94.7 66.3 92.5 66.9 90.3 66.5C85.7 65.6 83.1 60 78.4 58.8C75 57.9 71.4 59.6 68.4 61.6C65.5 63.7 62.7 66.1 59.1 66.8C56.1 67.4 52.6 66.8 50.1 68.6C48.3 70 47.5 72.5 45.9 74.1C44.2 75.7 41.9 76.3 39.7 76.7C37.5 77.2 35.1 77.5 33.2 78.7C31.3 79.9 30 82.3 30.7 84.5L108 73Z" fill="#D8ECFF"/>
+    <path d="M197.7 38.9C197.7 36.1 193.4 34.3 190.4 34.5C188.9 34.5 187.5 35 186.1 34.7C183 34.1 181.3 30.4 178.3 29.6C176 29 173.7 30.2 171.7 31.5C169.8 32.8 167.9 34.4 165.7 34.9C163.7 35.3 161.4 34.8 159.7 36.1C158.5 37 158.1 38.6 157 39.7C155.9 40.7 154.4 41.1 152.9 41.4C151.5 41.7 150 41.9 148.7 42.7C147.4 43.5 146.5 45 147 46.4L197.7 38.9Z" fill="#EBF5FF"/>
+    <path d="M332 49C332 46.1 327.7 44.3 324.7 44.5C323.2 44.6 321.8 45 320.4 44.7C317.3 44.1 315.6 40.5 312.6 39.7C310.3 39.1 308 40.2 306 41.5C304.1 42.9 302.3 44.5 300 44.9C298 45.3 295.7 44.9 294 46.1C292.8 47 292.4 48.6 291.3 49.7C290.2 50.8 288.7 51.1 287.2 51.4C285.8 51.7 284.3 51.9 283 52.7C281.8 53.5 280.8 55.1 281.3 56.5L332 49Z" fill="#EBF5FF"/>
+    <path d="M233 224C233 221.2 228.9 219.5 226 219.7C224.6 219.8 223.2 220.2 221.8 219.9C218.9 219.3 217.3 215.9 214.4 215.1C212.2 214.5 210 215.6 208.1 216.9C206.3 218.2 204.5 219.7 202.3 220.1C200.4 220.5 198.2 220.1 196.6 221.3C195.5 222.1 195 223.7 194 224.7C192.9 225.7 191.5 226.1 190.1 226.3C188.7 226.6 187.2 226.8 186 227.6C184.8 228.3 184 229.8 184.4 231.2L233 224Z" fill="#D8ECFF"/>
+    <path d="M93.7 232.8C93.7 231.1 91.1 230 89.2 230.1C88.3 230.1 87.5 230.4 86.6 230.2C84.7 229.9 83.7 227.7 81.9 227.2C80.5 226.8 79 227.5 77.9 228.3C76.7 229.1 75.6 230.1 74.2 230.4C73 230.6 71.6 230.3 70.6 231.1C69.8 231.6 69.6 232.6 68.9 233.3C68.2 233.8 67.3 234.2 66.4 234.3C65.5 234.4 64.7 234.7 63.8 235.1C63.1 235.6 62.5 236.5 62.8 237.4L93.7 232.8Z" fill="#EBF5FF"/>
+  </g>
+
+  <!-- Magical Frost & Golden Stardust Trail (organic billowy puffs echoing racheta.svg exhaust) -->
+  <g id="magic-trail">
+    <!-- Primary billowy frost cloud behind sleigh -->
+    <path d="M207 132C199 127 188 130 183 138C180 142 178 147 173 149C168 151 162 149 156 151C149 154 146 162 150 169C153 174 160 176 167 175C172 174 177 173 183 175C194 178 206 174 215 165C221 159 225 150 227 142L207 132Z" fill="url(#trailSwirlGrad)"/>
+    <!-- Warm golden inner shimmer inside main puff -->
+    <path d="M206 140C199 136 190 138 186 145C184 149 181 154 176 155C172 156 168 154 165 157C162 160 163 165 168 167C178 171 196 167 207 156C211 152 213 147 214 143L206 140Z" fill="#FFE28A" opacity="0.58"/>
+    <!-- Mid-trail organic frost puff -->
+    <path d="M138 171C133 166 124 166 119 170C114 174 108 171 102 173C96 175 93 181 96 186C99 191 106 193 113 191C119 189 124 191 130 188C138 185 142 176 138 171Z" fill="#E3F2FF" opacity="0.56"/>
+    <!-- Far-left organic frost puffs -->
+    <path d="M80 190C76 186 70 187 65 191C60 195 54 195 52 200C50 205 55 209 62 209C70 209 77 205 81 199C83 196 82 192 80 190Z" fill="#E3F2FF" opacity="0.48"/>
+    <path d="M31 206C28 204 23 205 21 209C20 212 23 215 27 214C32 214 35 209 31 206Z" fill="#E3F2FF" opacity="0.44"/>
+    <!-- Graceful curved magic stardust swoosh -->
+    <path d="M214 150C188 164 158 177 125 186C99 193 74 202 52 207C76 204 102 197 128 190C162 181 192 169 218 156Z" fill="url(#goldArcGrad)"/>
+    <path d="M196 141C174 152 150 163 125 170C106 175 88 183 70 189" stroke="#FFF4C2" stroke-opacity="0.48" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Twinkling Stars & Delicate Snowflakes -->
+  <g id="sparkles">
+    <path d="M135 83L136.8 88.2L142 90L136.8 91.8L135 97L133.2 91.8L128 90L133.2 88.2Z" fill="#FFE68C"/>
+    <path d="M214 25L215.4 29L219.4 30.4L215.4 31.8L214 35.8L212.6 31.8L208.6 30.4L212.6 29Z" fill="#FFF4C7"/>
+    <path d="M342 54L343.6 58.4L348 60L343.6 61.6L342 66L340.4 61.6L336 60L340.4 58.4Z" fill="#FFE68C"/>
+    <path d="M189 190L190.4 193.8L194.2 195.2L190.4 196.6L189 200.4L187.6 196.6L183.8 195.2L187.6 193.8Z" fill="#FFF4C7"/>
+    <path d="M332 165L333.2 168.4L336.6 169.6L333.2 170.8L332 174.2L330.8 170.8L327.4 169.6L330.8 168.4Z" fill="#FFE68C"/>
+    <path d="M56 125L57.2 128.4L60.6 129.6L57.2 130.8L56 134.2L54.8 130.8L51.4 129.6L54.8 128.4Z" fill="#FFF4C7"/>
+    <path d="M105 167L106 169.8L108.8 170.8L106 171.8L105 174.6L104 171.8L101.2 170.8L104 169.8Z" fill="#FFE68C"/>
+    <circle cx="176" cy="128" r="2" fill="#FFF7D6"/>
+    <circle cx="152" cy="176" r="1.8" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="92" cy="197" r="2" fill="#FFE68C"/>
+    <circle cx="65" cy="203" r="1.5" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="195" cy="161" r="1.8" fill="#FFE68C"/>
+    <circle cx="255" cy="186" r="1.7" fill="#D9EEFF" opacity="0.85"/>
+    <circle cx="352" cy="124" r="1.8" fill="#FFF7D6"/>
+    <circle cx="122" cy="112" r="1.6" fill="#FFFFFF" opacity="0.8"/>
+    <!-- Crisp geometric snowflakes (replacing faint pie/gear background icons) -->
+    <g transform="translate(36 146)" stroke="#DCEEFF" stroke-opacity="0.78" stroke-width="1.5" stroke-linecap="round">
+      <line x1="0" y1="-9" x2="0" y2="9"/>
+      <line x1="-7.8" y1="-4.5" x2="7.8" y2="4.5"/>
+      <line x1="7.8" y1="-4.5" x2="-7.8" y2="4.5"/>
+      <path d="M-2.2 -6.5L0 -4.5L2.2 -6.5" fill="none"/>
+      <path d="M-2.2 6.5L0 4.5L2.2 6.5" fill="none"/>
+      <path d="M-6.4 -1.4L-4 -2.3L-4.5 -4.8" fill="none"/>
+      <path d="M6.4 1.4L4 2.3L4.5 4.8" fill="none"/>
+      <path d="M4.5 -4.8L4 -2.3L6.4 -1.4" fill="none"/>
+      <path d="M-4.5 4.8L-4 2.3L-6.4 1.4" fill="none"/>
+    </g>
+    <g transform="translate(257 198)" stroke="#DCEEFF" stroke-opacity="0.62" stroke-width="1.35" stroke-linecap="round">
+      <line x1="0" y1="-7" x2="0" y2="7"/>
+      <line x1="-6" y1="-3.5" x2="6" y2="3.5"/>
+      <line x1="6" y1="-3.5" x2="-6" y2="3.5"/>
+    </g>
+  </g>
+
+  <!-- FLOATING ELEMENT 1: Mistletoe Sprig (Vâsc) — upper-left -->
+  <g id="mistletoe-top" transform="translate(97 116) rotate(-14)">
+    <path d="M0 -13C-2 -5 -7 3 -12 9" stroke="#1F6E43" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M0 -13C2 -4 8 3 13 8" stroke="#1F6E43" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M0 -13C0 -4 0 5 1 13" stroke="#1F6E43" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Two-tone lineless editorial mistletoe leaves -->
+    <path d="M-1 -9C-10 -12 -19 -6 -19 1C-14 4 -6 2 -1 -5Z" fill="#2D8A56"/>
+    <path d="M-1 -9C-10 -12 -19 -6 -19 1C-13 -1 -6 -3 -1 -7Z" fill="#41AE6F"/>
+    <path d="M1 -8C10 -12 19 -7 20 0C14 3 6 1 1 -5Z" fill="#2D8A56"/>
+    <path d="M1 -8C10 -12 19 -7 20 0C13 -2 6 -3 1 -6.5Z" fill="#49B978"/>
+    <path d="M-3 -2C-13 1 -19 9 -16 15C-10 15 -4 9 -2 1Z" fill="#2D8A56"/>
+    <path d="M-3 -2C-13 1 -19 9 -16 15C-13 10 -8 5 -2.5 0Z" fill="#49B978"/>
+    <path d="M3 -2C13 0 19 8 16 14C10 14 4 8 2 1Z" fill="#257649"/>
+    <path d="M3 -2C13 0 19 8 16 14C13 9 8 4 2.5 0Z" fill="#3CA368"/>
+    <path d="M0 1C-5 8 -4 17 1 20C6 16 6 8 1 1Z" fill="#2D8A56"/>
+    <path d="M0.5 1C-3 8 -2.5 16 1 20C2 14 2 7 1 1Z" fill="#49B978"/>
+    <!-- Pearly White Mistletoe Berries with soft shading -->
+    <circle cx="-4.2" cy="1.8" r="3.6" fill="#EBF4FA"/>
+    <circle cx="-4.6" cy="1.3" r="3.1" fill="#FFFFFF"/>
+    <circle cx="4.3" cy="2.1" r="3.6" fill="#EBF4FA"/>
+    <circle cx="3.9" cy="1.6" r="3.1" fill="#FFFFFF"/>
+    <circle cx="0.2" cy="6.4" r="3.9" fill="#EBF4FA"/>
+    <circle cx="-0.2" cy="5.8" r="3.4" fill="#FFFFFF"/>
+    <circle cx="-3.8" cy="3.8" r="0.65" fill="#7D97A8"/>
+    <circle cx="4.7" cy="4.1" r="0.65" fill="#7D97A8"/>
+    <circle cx="0.4" cy="8.6" r="0.7" fill="#7D97A8"/>
+    <!-- Crisp Red Ribbon Bow -->
+    <path d="M-1 -10L-5.5 -2.5L-2.2 -3.8L0 -9Z" fill="#B81D2A"/>
+    <path d="M1 -10L5.5 -2.5L2.2 -3.8L0 -9Z" fill="#D92E3A"/>
+    <path d="M0 -12C-6.2 -18.5 -13.5 -16 -11.2 -9.8C-9 -6.8 -3.8 -8.8 0 -11Z" fill="#E63946"/>
+    <path d="M0 -12C6.2 -18.5 13.5 -16 11.2 -9.8C9 -6.8 3.8 -8.8 0 -11Z" fill="#FF6B5A"/>
+    <circle cx="0" cy="-11.5" r="2.3" fill="#FF855E"/>
+  </g>
+
+  <!-- FLOATING ELEMENT 2: Coral-Orange Gift Box (Cadou) — replacing orange document -->
+  <g id="gift-coral" transform="translate(166 105) rotate(-22)">
+    <rect x="-13" y="-7" width="26" height="22" rx="2.5" fill="#FF855E"/>
+    <rect x="-13" y="-7" width="26" height="3.2" fill="#000000" opacity="0.14"/>
+    <rect x="-15" y="-12.5" width="30" height="6.2" rx="2" fill="#FF9A7A"/>
+    <rect x="-2.8" y="-12.5" width="5.6" height="27.5" fill="#FFF3C4"/>
+    <rect x="-13" y="1.5" width="26" height="4.8" fill="#FFF3C4"/>
+    <rect x="-2.8" y="-7" width="5.6" height="2.8" fill="#000000" opacity="0.1"/>
+    <path d="M0 -12.5C-4.2 -20.5 -12 -19.2 -10.2 -13.8C-8.8 -11 -3.5 -11.5 0 -12.5Z" fill="#FFD970"/>
+    <path d="M0 -12.5C4.2 -20.5 12 -19.2 10.2 -13.8C8.8 -11 3.5 -11.5 0 -12.5Z" fill="#FFF3C4"/>
+    <circle cx="0" cy="-12.8" r="2.4" fill="#F6BD41"/>
+  </g>
+
+  <!-- FLOATING ELEMENT 3: Hero Crimson Christmas Bauble (Glob) — replacing stopwatch -->
+  <g id="bauble-crimson" transform="translate(135 147) rotate(-14)">
+    <circle cx="0" cy="-21.2" r="3" fill="none" stroke="#FFD970" stroke-width="1.7"/>
+    <path d="M-5 -14.2L-4.2 -19.2C-4 -19.8 4 -19.8 4.2 -19.2L5 -14.2Z" fill="#F6BD41"/>
+    <rect x="-4.5" y="-16" width="9" height="1.6" fill="#D4891C" opacity="0.45"/>
+    <circle cx="0" cy="0" r="15.5" fill="url(#baubleRedGrad)"/>
+    <!-- Decorative golden band & zig-zag -->
+    <path d="M-15.1 -3.5C-7 -1.5 7 -1.5 15.1 -3.5L15.1 3.5C7 5.5 -7 5.5 -15.1 3.5Z" fill="#FFD970"/>
+    <path d="M-14.2 0L-10.5 -2.7L-7 1.7L-3.5 -2.7L0 1.7L3.5 -2.7L7 1.7L10.5 -2.7L14.2 0" fill="none" stroke="#C42530" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-6" cy="-8.5" r="1.25" fill="#FFF7E0"/>
+    <circle cx="0" cy="-9.2" r="1.25" fill="#FFF7E0"/>
+    <circle cx="6" cy="-8.5" r="1.25" fill="#FFF7E0"/>
+    <circle cx="-5.5" cy="9.2" r="1.25" fill="#FFF7E0"/>
+    <circle cx="0" cy="10" r="1.25" fill="#FFF7E0"/>
+    <circle cx="5.5" cy="9.2" r="1.25" fill="#FFF7E0"/>
+    <path d="M-9.5 -7.5C-11.5 -3.5 -11.5 2 -9.5 6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.58"/>
+    <circle cx="-7.5" cy="-10" r="1.4" fill="#FFFFFF" opacity="0.72"/>
+    <path d="M11.5 -9.5C15.8 -3.5 14.5 6 8 11.2C2 15.8 -6 14.5 -10 11.5C-4 14.5 3.5 13.5 8.5 8.5C13 4 14 -3 11.5 -9.5Z" fill="#000000" opacity="0.2"/>
+  </g>
+
+  <!-- FLOATING ELEMENT 4: Mint/Teal Gift Box (Cadou) — replacing photo frames -->
+  <g id="gift-mint" transform="translate(76 160) rotate(-13)">
+    <rect x="-12" y="-6.5" width="24" height="20" rx="2.2" fill="#35B0A0"/>
+    <rect x="-12" y="-6.5" width="24" height="2.8" fill="#000000" opacity="0.14"/>
+    <rect x="-14" y="-11.5" width="28" height="5.6" rx="1.8" fill="#52D1C2"/>
+    <rect x="-2.5" y="-11.5" width="5" height="25" fill="#E63946"/>
+    <rect x="-12" y="1" width="24" height="4.4" fill="#E63946"/>
+    <rect x="-2.5" y="-6.5" width="5" height="2.6" fill="#000000" opacity="0.12"/>
+    <path d="M0 -11.5C-4 -18.8 -10.8 -17.6 -9.2 -12.6C-7.8 -10.2 -3.2 -10.8 0 -11.5Z" fill="#FF6B5A"/>
+    <path d="M0 -11.5C4 -18.8 10.8 -17.6 9.2 -12.6C7.8 -10.2 3.2 -10.8 0 -11.5Z" fill="#E63946"/>
+    <circle cx="0" cy="-11.8" r="2.2" fill="#FF855E"/>
+  </g>
+
+  <!-- FLOATING ELEMENT 5: Icy Sky-Blue Bauble (Glob) — replacing lightbulb -->
+  <g id="bauble-blue" transform="translate(38 189) rotate(-18)">
+    <circle cx="0" cy="-15.3" r="2.3" fill="none" stroke="#FFD970" stroke-width="1.4"/>
+    <path d="M-3.6 -10.3L-3 -13.8C-2.8 -14.2 2.8 -14.2 3 -13.8L3.6 -10.3Z" fill="#F6BD41"/>
+    <circle cx="0" cy="0" r="11" fill="url(#baubleBlueGrad)"/>
+    <g stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.94">
+      <line x1="0" y1="-5.4" x2="0" y2="5.4"/>
+      <line x1="-4.6" y1="-2.7" x2="4.6" y2="2.7"/>
+      <line x1="4.6" y1="-2.7" x2="-4.6" y2="2.7"/>
+    </g>
+    <path d="M-6.8 -5C-8 -2 -8 1.5 -6.6 4.2" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" opacity="0.6"/>
+    <path d="M8 -6.5C11.2 -2 10.2 4.5 5.5 8C1.2 11.2 -4 10.4 -7 8.2C-2.5 10.2 2.5 9.6 6 6C9.2 2.8 10 -2 8 -6.5Z" fill="#000000" opacity="0.18"/>
+  </g>
+
+  <!-- FLOATING ELEMENT 6: Small Gold Gift Box (Cadou) — replacing play button -->
+  <g id="gift-gold" transform="translate(107 190) rotate(14)">
+    <rect x="-10" y="-5" width="20" height="16.5" rx="2" fill="#F6C344"/>
+    <rect x="-10" y="-5" width="20" height="2.4" fill="#000000" opacity="0.12"/>
+    <rect x="-11.5" y="-9.5" width="23" height="4.8" rx="1.6" fill="#FFE28F"/>
+    <rect x="-2.1" y="-9.5" width="4.2" height="21" fill="#E63946"/>
+    <rect x="-10" y="1" width="20" height="3.6" fill="#E63946"/>
+    <path d="M0 -9.5C-3.4 -15.4 -8.8 -14.4 -7.5 -10.5C-6.4 -8.5 -2.6 -8.8 0 -9.5Z" fill="#FF6B5A"/>
+    <path d="M0 -9.5C3.4 -15.4 8.8 -14.4 7.5 -10.5C6.4 -8.5 2.6 -8.8 0 -9.5Z" fill="#E63946"/>
+    <circle cx="0" cy="-9.8" r="1.9" fill="#FF855E"/>
+  </g>
+
+  <!-- FLOATING ELEMENT 7: Second Mistletoe Sprig (Vâsc) — lower-mid, replacing globe -->
+  <g id="mistletoe-bottom" transform="translate(154 203) rotate(22) scale(0.84)">
+    <path d="M0 -11C-2 -4 -6 2 -11 7" stroke="#1F6E43" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M0 -11C2 -4 7 2 11 7" stroke="#1F6E43" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M-1 -7C-9 -10 -17 -5 -17 1C-12 4 -5 2 -1 -4Z" fill="#2D8A56"/>
+    <path d="M-1 -7C-9 -10 -17 -5 -17 1C-11 -1 -5 -3 -1 -5.5Z" fill="#49B978"/>
+    <path d="M1 -7C9 -10 17 -5 17 1C12 4 5 2 1 -4Z" fill="#257649"/>
+    <path d="M1 -7C9 -10 17 -5 17 1C11 -1 5 -3 1 -5.5Z" fill="#3CA368"/>
+    <path d="M-2 0C-10 3 -15 10 -12 15C-7 15 -2 9 -1 2Z" fill="#2D8A56"/>
+    <path d="M-2 0C-10 3 -15 10 -12 15C-9 10 -5 5 -1.5 1Z" fill="#49B978"/>
+    <path d="M2 0C10 3 15 10 12 15C7 15 2 9 1 2Z" fill="#257649"/>
+    <path d="M2 0C10 3 15 10 12 15C9 10 5 5 1.5 1Z" fill="#3CA368"/>
+    <circle cx="-3.6" cy="2.2" r="3.4" fill="#EBF4FA"/>
+    <circle cx="-4" cy="1.8" r="2.9" fill="#FFFFFF"/>
+    <circle cx="3.6" cy="2.4" r="3.4" fill="#EBF4FA"/>
+    <circle cx="3.2" cy="2" r="2.9" fill="#FFFFFF"/>
+    <circle cx="0" cy="6.2" r="3.6" fill="#EBF4FA"/>
+    <circle cx="-0.4" cy="5.7" r="3.1" fill="#FFFFFF"/>
+    <circle cx="-3.4" cy="4" r="0.6" fill="#7D97A8"/>
+    <circle cx="3.8" cy="4.2" r="0.6" fill="#7D97A8"/>
+    <circle cx="0.1" cy="8.2" r="0.65" fill="#7D97A8"/>
+    <path d="M0 -10.5C-5.2 -16.2 -11.4 -14 -9.6 -8.8C-8 -6.4 -3.5 -8 0 -9.5Z" fill="#FF6B5A"/>
+    <path d="M0 -10.5C5.2 -16.2 11.4 -14 9.6 -8.8C8 -6.4 3.5 -8 0 -9.5Z" fill="#E63946"/>
+    <circle cx="0" cy="-10" r="2.1" fill="#FFD166"/>
+  </g>
+
+  <!-- FLOATING ELEMENT 8: Golden Christmas Bauble (Glob) — lower-right, replacing gear -->
+  <g id="bauble-gold" transform="translate(294 185) rotate(16)">
+    <circle cx="0" cy="-18.2" r="2.6" fill="none" stroke="#FFE599" stroke-width="1.5"/>
+    <path d="M-4.2 -12.3L-3.6 -16.3C-3.4 -16.8 3.4 -16.8 3.6 -16.3L4.2 -12.3Z" fill="#E63946"/>
+    <circle cx="0" cy="0" r="13" fill="url(#baubleGoldGrad)"/>
+    <path d="M-12.7 -3C-6 -1 6 -1 12.7 -3L12.7 3C6 5 -6 5 -12.7 3Z" fill="#E63946"/>
+    <circle cx="-6.5" cy="0.5" r="1.4" fill="#FFF4C7"/>
+    <circle cx="0" cy="1" r="1.6" fill="#FFF4C7"/>
+    <circle cx="6.5" cy="0.5" r="1.4" fill="#FFF4C7"/>
+    <path d="M-8 -6.2C-9.6 -2.8 -9.6 1.8 -7.8 5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.62"/>
+    <path d="M9.5 -8C13.2 -3 12 5 6.8 9.5C1.8 13.4 -5 12.3 -8.4 9.8C-3.4 12.3 3 11.4 7.2 7.2C11 3.4 11.8 -2.5 9.5 -8Z" fill="#000000" opacity="0.16"/>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- HERO CENTERPIECE: SLEIGH + CHEERFUL RIDER (Editorial Flat-Vector)     -->
+  <!-- ===================================================================== -->
+  <g id="hero-sleigh-and-rider">
+
+    <!-- 1. Far-side sleigh runner & inner back wall -->
+    <g id="sleigh-back-layer">
+      <path d="M214 179L336 135C347 131 355 122 356 112C357 104 352 99 346 101C342 102 340 106 342 109" fill="none" stroke="#C78A1F" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M204 110C214 102 228 104 238 112C254 125 274 120 292 108C305 100 318 89 327 77C331 72 337 74 337 80C336 93 326 110 310 120L215 154L198 124C196 118 199 113 204 110Z" fill="#8F1B26"/>
+    </g>
+
+    <!-- 2. Festive Gifts Tucked in the Back of the Sleigh -->
+    <g id="sleigh-cargo-gifts">
+      <!-- Mint gift peeking at back -->
+      <g transform="translate(216 109) rotate(-22)">
+        <rect x="-11" y="-11" width="22" height="22" rx="2" fill="#35B0A0"/>
+        <rect x="-11" y="-11" width="22" height="2.6" fill="#000000" opacity="0.14"/>
+        <rect x="-12.5" y="-15" width="25" height="5" rx="1.6" fill="#52D1C2"/>
+        <rect x="-2.4" y="-15" width="4.8" height="26" fill="#FFD970"/>
+        <path d="M0 -15C-3.6 -21 -9.8 -20 -8.2 -15.8C-6.8 -13.8 -2.5 -14.2 0 -15Z" fill="#FFE68C"/>
+        <path d="M0 -15C3.6 -21 9.8 -20 8.2 -15.8C6.8 -13.8 2.5 -14.2 0 -15Z" fill="#FFD166"/>
+        <circle cx="0" cy="-15.2" r="2" fill="#F2B43B"/>
+      </g>
+      <!-- Warm gold gift slightly in front -->
+      <g transform="translate(234 114) rotate(-13)">
+        <rect x="-10" y="-10" width="20" height="20" rx="2" fill="#F6C344"/>
+        <rect x="-10" y="-10" width="20" height="2.4" fill="#000000" opacity="0.12"/>
+        <rect x="-11.5" y="-14" width="23" height="4.8" rx="1.5" fill="#FFE28F"/>
+        <rect x="-2.2" y="-14" width="4.4" height="24" fill="#E63946"/>
+        <path d="M0 -14C-3.2 -19.8 -8.8 -18.8 -7.4 -14.8C-6.2 -13 -2.4 -13.4 0 -14Z" fill="#FF6B5A"/>
+        <path d="M0 -14C3.2 -19.8 8.8 -18.8 7.4 -14.8C6.2 -13 2.4 -13.4 0 -14Z" fill="#E63946"/>
+        <circle cx="0" cy="-14.2" r="1.8" fill="#FF855E"/>
+      </g>
+    </g>
+
+    <!-- 3. Billowing Striped Festive Scarf Tails (flowing right from behind the neck) -->
+    <g id="rider-scarf-tail">
+      <!-- Lower waving scarf tail + tassels -->
+      <path d="M206 66L200 66.5M207 68.5L201.5 70.5M209 70.5L205 73.5" stroke="#FFD970" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M258 41C247 49 235 55 224 58.5C216 60.5 208 62.5 206 67C207 71 214 73 222 70C234 66 247 58.5 259 49Z" fill="#C42530"/>
+      <g clip-path="url(#scarfTailLowerClip)">
+        <path d="M236 51C237.5 57 239 62 241 68" stroke="#FFF4D6" stroke-width="3.2"/>
+        <path d="M223 56C224.5 61 226 66.5 228 71.5" stroke="#FFD970" stroke-width="3"/>
+      </g>
+      <!-- Upper billowing scarf tail + tassels -->
+      <path d="M198 47L192 46M197 50L191 51M198 53L193 56" stroke="#FFD970" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M259.5 37.6C249 39.2 240 42.5 230 44C219 45.5 211 40.5 201 45C196 47 195 52 199 55C208 60 219 56 230 56.5C240 57 250 53.5 260 45.5Z" fill="#E63946"/>
+      <g clip-path="url(#scarfTailUpperClip)">
+        <path d="M241 38C238.5 45 238.5 52.5 241 60" stroke="#FFF4D6" stroke-width="3.4"/>
+        <path d="M226 40C223.5 46.5 223.5 53 226 60" stroke="#FFD970" stroke-width="3.2"/>
+        <path d="M211 40C208.5 46.5 208.5 53 211 60" stroke="#FFF4D6" stroke-width="3"/>
+        <path d="M197 52.5C208 57 219 53.5 230 54C240 54.5 250 51 260 43L261 48C251 56.5 240 59 230 58.5C219 58 208 62 197 56Z" fill="#000000" opacity="0.14"/>
+      </g>
+    </g>
+
+    <!-- 4. The Cheerful Hero Rider (lineless editorial Storyset style matching racheta.svg!) -->
+    <g id="rider-character">
+      <!-- Far arm (reaching gracefully forward to reins) -->
+      <path d="M273 48C276 50 280 57 286 67L303 77L300 84L281 74C278 72 276 69 274 66L267 54Z" fill="#E66F4B"/>
+      <path d="M300 76.5C304.5 76 309.5 78.2 310.8 81.4C311.6 84 308.8 86.5 304.8 86L299 84Z" fill="#F2AE8C"/>
+
+      <!-- Seated Legs (dark charcoal pants #263238) -->
+      <path d="M248 82C245 94 247 106 257 110L290 122L305 113L279 94L268 82Z" fill="#263238"/>
+      <path d="M256 96C267 101 278 107 289 112" stroke="#455A64" stroke-width="1.3" stroke-linecap="round"/>
+
+      <!-- Torso — Signature Brand Coral-Orange Sweater (#FF855E) -->
+      <path d="M247 51C248 44 254 39 261 38L272 39C278 40 282 44 282 51L277 73L275 87C267 90 254 90 246 86L247 51Z" fill="#FF855E"/>
+      <!-- Cozy subtle winter knit motif cleanly on chest -->
+      <path d="M261 58.2L264.5 56L269 58.5L273.5 56L278.5 58.5" fill="none" stroke="#FFF4EB" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
+      <path d="M263 63.2C268.5 62.6 273.5 62.8 277.5 63.5" fill="none" stroke="#FFF4EB" stroke-width="0.95" stroke-linecap="round" opacity="0.62"/>
+      <!-- Soft torso shadow under front arm (same Storyset opacity="0.18" technique) -->
+      <path d="M250 61C254 71 261 78 274 81.5L273 87.5C262 87 253 83 248 75Z" fill="#000000" opacity="0.16"/>
+
+      <!-- Neck & Head (lineless Storyset style matching racheta.svg's friendly guy!) -->
+      <path d="M262.2 34L263.4 43.2C264 45.8 268.6 46.2 270 43.6L272.2 35.8Z" fill="#FFBE9D"/>
+      <!-- Chin shadow on neck (exact #EB996E shade from racheta.svg) -->
+      <path d="M265 36.5C267 38.2 269.4 38.8 271.6 38.2L271 40.3C267.8 40.6 265.6 39 265 36.5Z" fill="#EB996E"/>
+      <!-- Face shape -->
+      <path d="M260.8 21.4C261.6 16 266.6 13 272 14.1C277.2 15.2 279.8 19.8 279 24.8L277.3 33.8C276.2 38.2 271.8 39.2 267.2 38C263 36.8 260 33 260.3 28.4L260.8 21.4Z" fill="#FFBE9D"/>
+      <!-- Left Ear -->
+      <path d="M261.2 24.2C258.4 23.6 257.8 27.6 260.7 28.6Z" fill="#FFBE9D"/>
+      <path d="M260.3 25.5C259.4 26 259.5 27.1 260.4 27.4" stroke="#EB996E" stroke-width="0.85" stroke-linecap="round"/>
+      <!-- Clean dark hair & sideburn tucked snugly under the Santa hat brim -->
+      <path d="M260.4 25C259.9 22.6 260.5 20 262.6 19.5C264.6 20 264.5 24.8 262.2 26.8C261.2 26.5 260.6 25.9 260.4 25Z" fill="#263238"/>
+      <!-- Expressive eyes, eyebrows, nose, rosy cheeks & joyful smile -->
+      <path d="M266.8 22.8C268 21.9 269.8 22 270.8 22.8" stroke="#263238" stroke-width="1.15" stroke-linecap="round"/>
+      <path d="M273.8 23.7C275 23.1 276.3 23.3 277.2 24.1" stroke="#263238" stroke-width="1.15" stroke-linecap="round"/>
+      <circle cx="268.5" cy="25.6" r="1.2" fill="#263238"/>
+      <circle cx="275.4" cy="26.5" r="1.2" fill="#263238"/>
+      <path d="M272.8 25.6L273.7 29.4C273.8 30 272.9 30.4 272 30.2" fill="none" stroke="#263238" stroke-width="1" stroke-linecap="round"/>
+      <ellipse cx="266.2" cy="29.4" rx="2" ry="1.2" fill="#FF7B6B" opacity="0.42"/>
+      <ellipse cx="276.1" cy="30.4" rx="1.8" ry="1.1" fill="#FF7B6B" opacity="0.42"/>
+      <path d="M268.8 31.6C269.8 33.4 272.4 33.7 273.9 32.3" fill="none" stroke="#263238" stroke-width="1.2" stroke-linecap="round"/>
+
+      <!-- Seamless Plush Santa Hat (single continuous crimson body, snug fit, zero gaps) -->
+      <g id="santa-hat">
+        <!-- Single smooth crimson hat silhouette from brim over crown into wind-swept tail -->
+        <path d="M247.4 15.2C252.4 9.2 260.4 7.6 266.6 8.5C270.2 7.2 274.2 7.6 277.2 9.8C280.4 12.1 281.6 16.2 280.6 20.6L259.6 19.2C257.6 18.2 253 16.2 247.4 15.2Z" fill="#E63946"/>
+        <!-- Soft fold crease running cleanly from crown bend down into the white fur brim -->
+        <path d="M266.4 8.6C263 10.6 260.6 14 259.6 19L256.8 18.2C257.8 14 260.8 10.4 265 8.5Z" fill="#000000" opacity="0.14"/>
+        <!-- Soft top highlight matching the sleigh's editorial gloss -->
+        <path d="M266.2 11.4C269.8 9.2 274.4 9.4 277.4 12" stroke="#FF8A7A" stroke-width="1.5" stroke-linecap="round" opacity="0.52"/>
+        <!-- Fluffy white pom-pom attached seamlessly to tail tip -->
+        <circle cx="246.2" cy="15.6" r="4.1" fill="#EBF4FA"/>
+        <circle cx="245.8" cy="15.1" r="3.6" fill="#FFFFFF"/>
+        <!-- Soft cast shadow under fur brim onto forehead -->
+        <path d="M260.6 21.1C266.2 20.4 273.2 21.1 279.6 22.8" stroke="#263238" stroke-width="1.2" stroke-linecap="round" opacity="0.18"/>
+        <!-- Snug plush white fur brim hugging the head cleanly -->
+        <path d="M259.4 19.3C260 16.8 265.8 15.8 271.8 16.6C277.6 17.4 281.8 19.1 281.3 21.6C280.8 23.7 276.4 22.7 271 21.9C265.4 21.1 258.8 21.9 259.4 19.3Z" fill="#FFFFFF"/>
+        <path d="M260.1 21C265.4 20.4 271.6 21.1 280.3 22.4C280.8 22.5 281.2 22 281.3 21.5C276.6 21.5 271.4 20.6 265.6 20C262.4 19.7 260.6 20.3 260.1 21Z" fill="#DCE9F5"/>
+      </g>
+
+      <!-- Near Arm (drawn UNDER scarf collar so scarf wraps naturally over shoulder) -->
+      <path d="M250.5 47C247.2 50 246.8 54.8 249.4 58.8L262.8 75.2C264.4 77.4 267 79 269.8 79.6L294.8 85.4L297.2 78L275.4 70.6L262 50.2C259.6 46.2 253.8 44.2 250.5 47Z" fill="#FF855E"/>
+      <!-- Delicate Storyset inner fold line separating arm from torso -->
+      <path d="M262.8 52.5L274.8 70.4L295.6 77.6" fill="none" stroke="#263238" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+      <!-- Cozy white knit cuff -->
+      <path d="M292.6 76.2L297.2 78L294.8 85.4L290.2 83.8Z" fill="#FFF4EB"/>
+      <!-- Near hand (lineless warm skin with subtle finger line) -->
+      <path d="M296.4 78.2C301.2 77.8 306.6 80.2 307.6 84.2C308.4 87 305.8 89.6 301.8 89.2C298.8 88.8 296 86.8 294.2 85.2Z" fill="#FFBE9D"/>
+      <path d="M300.5 84.4L305.2 85.4M299.6 86.4L304 87.2" stroke="#EB996E" stroke-width="0.8" stroke-linecap="round"/>
+
+      <!-- Snug Striped Scarf Collar (wrapped high around neck, seamlessly meeting tails) -->
+      <path d="M256.6 44.6C261.4 47.8 268.2 48.3 273.4 46.1" stroke="#000000" stroke-width="1.4" stroke-linecap="round" opacity="0.16"/>
+      <path d="M257.8 36.4C262.8 39.2 269.8 39.4 274.8 37.6C276.2 40.1 275.8 43.6 273.2 45.4C267.8 47.6 260.8 47 256.2 43.8C254.9 41.6 255.4 38.2 257.8 36.4Z" fill="#E63946"/>
+      <g clip-path="url(#scarfCollarClip)">
+        <path d="M261.8 37.2C261.2 40.8 261.3 44.5 262.1 47.8" stroke="#FFF4D6" stroke-width="2.4"/>
+        <path d="M269.2 37.6C268.6 41.2 268.6 44.8 269.3 48.2" stroke="#FFD970" stroke-width="2.4"/>
+        <path d="M255.5 42.6C261 46.1 268 46.6 274.5 44.2L275 47.4C268.6 49.2 260.8 48.8 255 45.2Z" fill="#000000" opacity="0.14"/>
+      </g>
+
+      <!-- Golden Festive Reins arching cleanly to sleigh front prow -->
+      <path d="M304.2 83.4C317.5 84.8 329.2 81.6 337.2 73.6" fill="none" stroke="#FFD970" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M308.5 81.8C320.5 82.2 331.2 79.2 338.2 72.2" fill="none" stroke="#F0AE2E" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+
+    <!-- 5. Main Sleigh Foreground Body & Ornate Gold Runners (crisp lineless flat-vector!) -->
+    <g id="sleigh-front-layer">
+      <!-- Struts connecting sleigh hull to foreground gold runner -->
+      <path d="M234 148L244 166" stroke="#D9941E" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M298 124L306 144" stroke="#D9941E" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M242 156L299 135" stroke="#F6C344" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Main Sleigh Hull -->
+      <path d="M196 123C192 114 198 104 208 103C216 102 222 108 228 115C242 130 264 128 286 116C305 106 320 90 331 75C335 70 342 71 344 77C347 86 344 102 332 115C322 126 307 135 289 142L231 163C218 167 206 158 202 145L196 123Z" fill="url(#sleighHullGrad)"/>
+
+      <!-- Subtle bottom shading contour on sleigh hull -->
+      <path d="M203 145C208 158 220 165 232 161L289 140C308 133 324 123 335 110C325 117 310 124 292 131L228 154C217 157 208 152 203 145Z" fill="#000000" opacity="0.18"/>
+
+      <!-- Upper glossy specular contour on sleigh body -->
+      <path d="M206 114C215 113 221 118 227 124C242 138 265 135 288 123C306 113 321 98 332 84" fill="none" stroke="#FF9C8A" stroke-width="2.1" stroke-linecap="round" opacity="0.72"/>
+
+      <!-- Ornate Gold Top Trim (warm gold base + bright cream highlight, no harsh black stroke!) -->
+      <path d="M196 120.5C193 111.5 199 102.5 209 102C217 101.5 223 107.5 229 114.5C243 128.5 265 126.5 287 114.5C306 104.5 321 88.5 332 73.5C336 68.5 343 70.5 344 76.5" fill="none" stroke="#D48B1B" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M196 119.5C193 110.5 199 101.5 209 101C217 100.5 223 106.5 229 113.5C243 127.5 265 125.5 287 113.5C306 103.5 321 87.5 332 72.5C336 67.5 343 69.5 344 75.5" fill="none" stroke="#FFE07D" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M196.5 118.2C194.2 110.5 199.8 102.8 209 102.2C216.6 101.8 222.5 107.2 228.5 113.8C242.5 127.8 264.8 125.8 286.8 113.8C305.8 103.8 320.8 88 331.8 73" fill="none" stroke="#FFF8D6" stroke-width="1.1" stroke-linecap="round" opacity="0.88"/>
+
+      <!-- Gold Decorative Scroll & Star Flourish on Sleigh Side -->
+      <path d="M222 146C236 144 252 140 268 134C284 128 299 120 312 110C318 105 322 106 320 112C318 117 312 119 308 116" fill="none" stroke="#FFE07D" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M226 140C220 140 217 136 219 132C221 129 225 129 227 132" fill="none" stroke="#FFE07D" stroke-width="2" stroke-linecap="round"/>
+      <path d="M266 135L267.4 138.6L271.2 139.6L267.8 141.6L267 145.4L264.6 142.4L260.8 142.6L263.4 139.8L262.4 136.2L265.6 137.8Z" fill="#FFF4C2"/>
+
+      <!-- Tiny Mistletoe Accent tucked on sleigh front prow -->
+      <g transform="translate(333 88) rotate(22) scale(0.58)">
+        <path d="M0 0C-8 -6 -15 -2 -14 4C-9 6 -3 4 0 0Z" fill="#41AE6F"/>
+        <path d="M0 0C8 -6 15 -2 14 4C9 6 3 4 0 0Z" fill="#2D8A56"/>
+        <circle cx="-2.8" cy="2.5" r="2.9" fill="#FFFFFF"/>
+        <circle cx="2.8" cy="2.5" r="2.9" fill="#FFFFFF"/>
+        <circle cx="0" cy="-0.5" r="2.9" fill="#FFFFFF"/>
+      </g>
+
+      <!-- Main Foreground Curved Gold Runner (continuous path from back curl to front spiral) -->
+      <path d="M201 174C197 171 192 173 192 178C192 184 198 187 204 185L336 136C350 131 360 119 361 106C362 96 355 89 347 92C340 94 338 102 343 106C346 108 350 106 350 102" fill="none" stroke="#D48B1B" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M201 173.6C197 170.6 192 172.6 192 177.6C192 183.6 198 186.4 203.8 184.4L335.8 135.4C349.6 130.4 359.6 118.4 360.6 105.6C361.6 95.8 354.8 89 347 92C340 94 338 102 343 106C346 108 350 106 350 102" fill="none" stroke="url(#goldRunnerGrad)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M204 183L335 134.2C348.5 129.2 358 118 359.2 105.5" fill="none" stroke="#FFF8D6" stroke-width="1.4" stroke-linecap="round" opacity="0.88"/>
+    </g>
+
+  </g>
+</svg>
