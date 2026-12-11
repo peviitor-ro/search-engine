@@ -225,7 +225,7 @@ const Results = () => {
                   },
                   idx
                 ) => (
-                  <li key={idx}>
+                  <li key={idx} className="job-list-item">
                     <Job
                       location={location}
                       company={company}

@@ -1,15 +1,21 @@
 import { useState, useEffect } from "react";
 import { getNumberOfJobs } from "../utils/fetchData";
 // images
-import logo from "../assets/svg/logo.svg";
 import dungi from "../assets/svg/dungi.svg";
-// racheta
+// racheta / sanie
 import racheta from "../assets/svg/racheta.svg";
+import sanie from "../assets/svg/sanie.svg";
+// context
+import { useSeasonalTheme } from "../context/seasonalThemeContext";
 // components
+import Logo from "../components/Logo";
 import Search from "../components/Search";
 import Footer from "../components/Footer";
+import WinterThemeSwitch from "../components/WinterThemeSwitch";
+import WinterWelcomeModal from "../components/WinterWelcomeModal";
 
 const Landing = () => {
+  const { isWinter } = useSeasonalTheme();
   const [data, setData] = useState();
   const [loading, setLoading] = useState(false);
   const [inputWidth, setInputWidth] = useState(300);
@@ -56,9 +62,11 @@ const Landing = () => {
   }, []);
 
   return (
-    <div className="landing-page flex flex-col justify-between items-center py-5 min-h-[100vh]">
-      <nav className="w-[80%] md:w-[80%] max-w-[1500px] border-b border-border_grey">
-        <img src={logo} alt="peviitor-logo" />
+    <div className="landing-page flex flex-col justify-between items-center py-5 min-h-[100vh] overflow-x-clip">
+      <WinterWelcomeModal />
+      <nav className="relative z-20 w-[80%] md:w-[80%] max-w-[1500px] border-b border-border_grey flex items-center justify-between pb-1">
+        <Logo alt="peviitor-logo" />
+        <WinterThemeSwitch />
       </nav>
 
       <main className="w-[70%] max-w-[1350px] gap-y-10 flex flex-wrap justify-center xs:gap-0 sm:gap-0 md:gap-2 lg:gap-0 items-center sm:items-start mt-[8em] mb-[10em] font-PoppinsRegular text-left">
@@ -73,20 +81,18 @@ const Landing = () => {
               />{" "}
               la un click distanță
             </h1>
-            <h2 className="text-lg leading-6 text-text_grey">
+            <h2 className="winter-contrast-text text-lg leading-6 text-text_grey">
               {loading ? (
                 <>
                   Peste{" "}
-                  <div className="animate-pulse inline-block h-3 bg-gray-300 rounded w-16" />
-                  {" "}de locuri de muncă din România actualizate zilnic
+                  <div className="animate-pulse inline-block h-3 bg-gray-300 rounded w-16" />{" "}
+                  de locuri de muncă din România actualizate zilnic
                 </>
               ) : data?.total.jobs > 0 ? (
                 <>
                   Peste{" "}
-                  <strong className="text-black">
-                    {data.total.jobs}
-                  </strong>{" "}
-                  de locuri de muncă din România actualizate zilnic
+                  <strong className="text-black">{data.total.jobs}</strong> de
+                  locuri de muncă din România actualizate zilnic
                 </>
               ) : (
                 "Descoperă locuri de muncă din România, actualizate zilnic."
@@ -94,10 +100,13 @@ const Landing = () => {
             </h2>
           </div>
         </div>
-        <div className="order-3 lg:order-1">
+        <div className="order-3 lg:order-1 relative z-10">
           <img
-            src={racheta}
-            alt="racheta"
+            src={isWinter ? sanie : racheta}
+            alt={isWinter ? "sanie de sărbători" : "racheta"}
+            width="376"
+            height="251"
+            {...{ fetchpriority: "high" }}
             className="min-w-[250px] mt-6 lg:mt-0 md:min-w-full"
           />
         </div>

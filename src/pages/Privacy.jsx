@@ -16,7 +16,7 @@ const Privacy = () => {
   }, []);
 
   return (
-    <div className="flex flex-col items-center min-h-screen landing-page w-full">
+    <div className="winter-keep-bg flex flex-col items-center min-h-screen landing-page w-full">
       <main className="w-full flex-1 flex flex-col mb-8">
         <header
           role="banner"
