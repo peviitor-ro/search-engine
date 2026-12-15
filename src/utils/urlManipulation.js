@@ -1,3 +1,49 @@
+import { orase } from "./getCityName";
+
+const cityNames = new Set(orase);
+
+export const parseParamValues = (key, value) => {
+  if (!value) return [];
+
+  if (key !== "orase") {
+    return value.split(",").filter(Boolean);
+  }
+
+  if (value.includes("|")) {
+    return [...new Set(value.split("|").filter(Boolean))];
+  }
+
+  const parts = value.split(",");
+  const cityValues = [];
+  let index = 0;
+
+  while (index < parts.length) {
+    let matchedCity;
+    let matchedEnd = index;
+
+    for (let end = index + 1; end <= parts.length; end += 1) {
+      const candidate = parts.slice(index, end).join(",");
+      if (cityNames.has(candidate)) {
+        matchedCity = candidate;
+        matchedEnd = end;
+      }
+    }
+
+    if (matchedCity) {
+      cityValues.push(matchedCity);
+      index = matchedEnd;
+    } else {
+      cityValues.push(parts[index]);
+      index += 1;
+    }
+  }
+
+  return [...new Set(cityValues.filter(Boolean))];
+};
+
+export const serializeParamValues = (key, values) =>
+  values.filter(Boolean).join(key === "orase" ? "|" : ",");
+
 export const updateUrlParams = (paramsToUpdate, replace = false) => {
   const currentHref = window.location.href;
   const hashIndex = currentHref.indexOf("#");
@@ -7,7 +53,7 @@ export const updateUrlParams = (paramsToUpdate, replace = false) => {
       if (value === null || value === undefined || (Array.isArray(value) && value.length === 0) || value === "") {
         searchParams.delete(key);
       } else if (Array.isArray(value)) {
-        searchParams.set(key, value.filter(Boolean).join(","));
+        searchParams.set(key, serializeParamValues(key, value));
       } else {
         searchParams.set(key, value);
       }
@@ -70,7 +116,11 @@ export const getParamsFromURL = () => {
   const paramsObj = {};
 
   for (const [key, value] of params.entries()) {
-    paramsObj[key] = value.includes(",") ? value.split(",") : value;
+    const hasMultipleValues =
+      value.includes(",") || (key === "orase" && value.includes("|"));
+    paramsObj[key] = hasMultipleValues
+      ? parseParamValues(key, value)
+      : value;
   }
 
   return paramsObj;

@@ -1,7 +1,9 @@
 import { createContext, useState, useEffect, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
-  findParamInURL
+  findParamInURL,
+  parseParamValues,
+  serializeParamValues
 } from "../utils/urlManipulation";
 
 const TagsContext = createContext();
@@ -52,7 +54,7 @@ export const TagsProvider = ({ children }) => {
     const { value, checked } = e.target;
     const params = getCurrentParams();
 
-    const currentValues = params.get(type) ? params.get(type).split(",") : [];
+    const currentValues = parseParamValues(type, params.get(type));
     let updatedValues = [...currentValues];
 
     if (checked) {
@@ -61,7 +63,7 @@ export const TagsProvider = ({ children }) => {
       updatedValues = updatedValues.filter((item) => item !== value);
     }
     if (updatedValues.length > 0) {
-      params.set(type, updatedValues.join(","));
+      params.set(type, serializeParamValues(type, updatedValues));
     } else {
       params.delete(type);
     }
@@ -77,12 +79,11 @@ export const TagsProvider = ({ children }) => {
 
     if (!currentParam) return;
 
-    const updatedValues = currentParam
-      .split(",")
+    const updatedValues = parseParamValues(type, currentParam)
       .filter((item) => item.trim() !== String(value).trim());
 
     if (updatedValues.length > 0) {
-      params.set(type, updatedValues.join(","));
+      params.set(type, serializeParamValues(type, updatedValues));
     } else {
       params.delete(type);
     }
@@ -128,7 +129,7 @@ export const TagsProvider = ({ children }) => {
 
       const params = getCurrentParams();
       if (cleanText.length > 0) {
-        params.set("orase", cleanText.join(","));
+        params.set("orase", serializeParamValues("orase", cleanText));
       } else {
         params.delete("orase");
       }
@@ -148,7 +149,7 @@ export const TagsProvider = ({ children }) => {
 
       const params = getCurrentParams();
       if (cleanText.length > 0) {
-        params.set("judete", cleanText.join(","));
+        params.set("judete", serializeParamValues("judete", cleanText));
       } else {
         params.delete("judete");
       }
@@ -168,7 +169,7 @@ export const TagsProvider = ({ children }) => {
 
       const params = getCurrentParams();
       if (cleanText.length > 0) {
-        params.set("company", cleanText.join(","));
+        params.set("company", serializeParamValues("company", cleanText));
       } else {
         params.delete("company");
       }
@@ -188,7 +189,7 @@ export const TagsProvider = ({ children }) => {
 
       const params = getCurrentParams();
       if (cleanText.length > 0) {
-        params.set("remote", cleanText.join(","));
+        params.set("remote", serializeParamValues("remote", cleanText));
       } else {
         params.delete("remote");
       }
@@ -207,7 +208,7 @@ export const TagsProvider = ({ children }) => {
 
     const newValue = Array.isArray(value) ? value : [value];
     const params = getCurrentParams();
-    params.set(fieldName, newValue.join(","));
+    params.set(fieldName, serializeParamValues(fieldName, newValue));
     params.set("page", "1");
 
     const targetPath = location.pathname.includes("rezultate") ? location.pathname : "/rezultate";
